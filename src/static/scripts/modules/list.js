@@ -1,4 +1,5 @@
-import { createTask, deleteTask, getTasks } from "../api/tasks.js";
+import { createTask, deleteTask, getTasks, updateTask } from "../api/tasks.js";
+import { closeModalLater, editingId, openModal } from "./modal.js";
 import { isValidName } from "../shared/isValidName.js";
 import { setFormDisabled } from "../shared/setFormDisabled.js";
 import { showFormError } from "../shared/showFormError.js";
@@ -7,9 +8,16 @@ import { showFormSuccess } from "../shared/showFormSuccess.js";
 
 const list = document.querySelector("#list");
 
-const modalCreateButton = document.querySelector("#modal-create-button");
-const overlay = document.querySelector("#overlay");
+const modalSubmitButton = document.querySelector("#modal-submit-button");
 const modal = document.querySelector("#modal");
+
+const EDIT_ICON = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
+`;
 
 const TRASH_ICON = `
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -22,39 +30,52 @@ const TRASH_ICON = `
     </svg>
 `;
 
+const createItem = (task) => {
+    const { id, name, description, created_at } = task;
+
+    const item = document.createElement("li");
+    item.classList.add("list-item");
+    item.dataset.id = id;
+
+    const nameSpan = document.createElement("span");
+    nameSpan.textContent = name;
+
+    const descriptionSpan = document.createElement("span");
+    descriptionSpan.textContent = description;
+
+    const dateSpan = document.createElement("span");
+    dateSpan.textContent = new Date(created_at).toLocaleDateString();
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.classList.add("list-edit-button");
+    editButton.ariaLabel = "Edit task";
+    editButton.innerHTML = EDIT_ICON;
+    editButton.addEventListener("click", () => openModal(task));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.classList.add("list-delete-button");
+    deleteButton.ariaLabel = "Delete task";
+    deleteButton.innerHTML = TRASH_ICON;
+    deleteButton.addEventListener("click", () => removeTask(id, item, deleteButton));
+
+    const actions = document.createElement("div");
+    actions.classList.add("list-actions");
+    actions.append(editButton, deleteButton);
+
+    item.append(nameSpan, descriptionSpan, dateSpan, actions);
+    return item;
+}
+
 // Claude code gave me the idea to create a separate function to render
 // the list, and how to call the delete function
 const create_list = (tasks) => {
-    const items = [];
-
-    for (const { id, name, description, created_at } of tasks) {
-        const item = document.createElement("li");
-        item.classList.add("list-item");
-        item.dataset.id = id;
-
-        const nameSpan = document.createElement("span");
-        nameSpan.textContent = name;
-
-        const descriptionSpan = document.createElement("span");
-        descriptionSpan.textContent = description;
-
-        const dateSpan = document.createElement("span");
-        dateSpan.textContent = new Date(created_at).toLocaleDateString();
-
-        const deleteButton = document.createElement("button");
-        deleteButton.type = "button";
-        deleteButton.classList.add("list-delete-button");
-        deleteButton.innerHTML = TRASH_ICON;
-        deleteButton.addEventListener("click", () => removeTask(id, item, deleteButton));
-
-        item.append(nameSpan, descriptionSpan, dateSpan, deleteButton);
-        items.push(item);
-    }
-
-    list.querySelector(".list-header").after(...items);
+    list.querySelector(".list-header").after(...tasks.map(createItem));
 }
 
-const createNewTask = async (event) => {
+// Creates a new task, or saves the one being edited
+const submitTask = async (event) => {
     event.preventDefault();
 
     const form = document.querySelector("#task-modal");
@@ -64,21 +85,27 @@ const createNewTask = async (event) => {
 
     if (!isValidName(sanitizedName)) return showFormError("Name must be between 3 and 255 characters.", modal);
 
+    const id = editingId;
     setFormDisabled(form, true);
 
     try {
-        const response = await createTask(sanitizedName, sanitizedDescription);
+        const response = id
+            ? await updateTask(id, sanitizedName, sanitizedDescription)
+            : await createTask(sanitizedName, sanitizedDescription);
+
         if (!response.state) showFormError(response.message, modal);
         else {
-            create_list([response.data]);
-            showFormSuccess(response.message, modal);
-            name.value = "";
-            description.value = "";
+            if (id) {
+                // The edited task keeps its place in the list
+                list.querySelector(`[data-id="${id}"]`)?.replaceWith(createItem(response.data));
+            } else {
+                create_list([response.data]);
+                name.value = "";
+                description.value = "";
+            }
 
-            setTimeout(() => {
-                overlay.classList.remove("overlay-active");
-                modal.classList.remove("modal-active");
-            }, 1500);
+            showFormSuccess(response.message, modal);
+            closeModalLater();
         }
     } catch (error) {
         console.error(error.message);
@@ -116,9 +143,9 @@ const getAllTasks = async (event) => {
     }
 }
 
-modalCreateButton.addEventListener(
+modalSubmitButton.addEventListener(
     "click", async (event) => {
-        await createNewTask(event);
+        await submitTask(event);
     }
 );
 

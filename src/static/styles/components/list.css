@@ -55,19 +55,31 @@
     justify-self: end;
 }
 
+.list-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.list-edit-button:hover { color: var(--color-primary-hover); }
 .list-delete-button:hover { color: var(--color-danger-hover); }
+.list-edit-button,
 .list-delete-button {
     background-color: transparent;
     border: none;
 
     display: flex;
 
-    color: var(--color-danger);
     cursor: pointer;
 }
 
+.list-edit-button { color: var(--color-primary); }
+.list-delete-button { color: var(--color-danger); }
+
 /* Mobile and tablet: bigger touch area */
 @media (max-width: 1024px) {
+    .list-actions { gap: 0; }
+
+    .list-edit-button,
     .list-delete-button { padding: 12px; }
 }
 
@@ -75,7 +87,7 @@
 @media (max-width: 640px) {
     .list-header,
     .list-item {
-        grid-template-columns: minmax(0, 1fr) 75px 52px;
+        grid-template-columns: minmax(0, 1fr) 75px 88px;
         gap: 2px 8px;
     }
 
@@ -94,7 +106,7 @@
     /* Without a description, the name is centered too */
     .list-item:has(> :nth-child(2):empty) > :first-child { grid-row: 1 / span 2; }
 
-    /* Date and delete button stay centered next to both lines */
+    /* Date and action buttons stay centered next to both lines */
     .list-item > :nth-child(3) {
         grid-column: 2;
         grid-row: 1 / span 2;

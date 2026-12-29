@@ -13,6 +13,7 @@ This is my final project for CS50x.
 - Sign up, log in and log out.
 - Create a task with a name and an optional description.
 - See all your tasks, newest first, with their description and the date they were created.
+- Edit the name and description of a task.
 - Delete a task.
 - Change your password, after confirming the current one.
 - Delete your account and all its tasks, after confirming your password.
@@ -66,7 +67,7 @@ You need Python 3 and a PostgreSQL database (version 13 or later).
 - `src/routes/` contains the routes, grouped by topic:
   - `auth.py`: sign up, log in and log out.
   - `account.py`: the configuration page, password change and account deletion.
-  - `tasks.py`: listing, creating and deleting tasks.
+  - `tasks.py`: listing, creating, editing and deleting tasks.
 - `src/database/db.py` opens the connection pool and creates the tables.
 - `src/database/queries/` contains the Python functions that run the queries.
 - `src/database/sql/` contains most of the queries, one per `.sql` file, and `load_sql.py`, which reads them.
@@ -98,7 +99,7 @@ There are two tables:
 
 **Passwords.** Passwords are never stored as text. They are hashed with Argon2, an algorithm designed for passwords. The login shows the same message whether the email or the password is wrong, so the message does not reveal which emails have an account.
 
-**Each user only reaches their own tasks.** The queries for listing and deleting tasks filter by the id of the logged-in user, which comes from the session and not from the browser. Knowing the id of someone else's task is not enough to delete it.
+**Each user only reaches their own tasks.** The queries for listing, editing and deleting tasks filter by the id of the logged-in user, which comes from the session and not from the browser. Knowing the id of someone else's task is not enough to edit or delete it.
 
 **Validation on both sides.** Several forms check the data in the browser to answer quickly, but the server always checks it again, because browser checks can be skipped. Only Gmail and Outlook addresses are accepted.
 
@@ -107,7 +108,6 @@ There are two tables:
 ## Possible improvements
 
 - Mark tasks as completed.
-- Edit a task.
 - Add due dates and filters.
 - Adapt the design to small screens.
 

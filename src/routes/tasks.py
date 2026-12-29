@@ -5,7 +5,7 @@ from flask import Blueprint, current_app, request, jsonify
 from flask_login import login_required, current_user
 
 # Queries
-from src.database.queries.tasks import fetch_tasks, create_new_task, delete_task
+from src.database.queries.tasks import fetch_tasks, create_new_task, update_task, delete_task
 
 # Utils
 from src.utils.validateName import validateName
@@ -70,6 +70,46 @@ def create_task():
     except Exception:
         current_app.logger.exception("Unable to create task")
         return jsonify({"state": False, "message": "Unable to create task"}), 500
+
+
+@tasks_bp.route("/api/tasks/update", methods=["PUT"])
+@login_required
+def edit_task():
+    try:
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            data = {}
+
+        # UUID raises an error if the id does not have a valid format
+        try:
+            task_id = str(UUID(data.get("id")))
+        except (AttributeError, TypeError, ValueError):
+            return jsonify({"state": False, "message": "Invalid task id"}), 400
+
+        name = data.get("name")
+        description = data.get("description")
+
+        name = name.strip() if isinstance(name, str) else name
+        description = description.strip() if isinstance(description, str) else description
+
+        if not validateName(name):
+            return jsonify({"state": False, "message": "Name must be between 3 and 255 characters."}), 400
+
+        if not validateDescription(description):
+            return jsonify({"state": False, "message": "Description must be up to 255 characters."}), 400
+
+        task = update_task(current_user.id, task_id, name, description)
+        if task is None:
+            return jsonify({"state": False, "message": "Task not found"}), 404
+
+        return jsonify({
+            "state": True,
+            "message": "Task updated successfully",
+            "data": serialize_task(task),
+        }), 200
+    except Exception:
+        current_app.logger.exception("Unable to update task")
+        return jsonify({"state": False, "message": "Unable to update task"}), 500
 
 
 @tasks_bp.route("/api/tasks/delete", methods=["DELETE"])
