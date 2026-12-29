@@ -1,0 +1,46 @@
+# Features
+
+What the app does today, seen from the user. Endpoints are in `architecture.md`.
+
+## Limits
+
+All text is stripped before it is checked, passwords included.
+
+| Field | Rule |
+| --- | --- |
+| Name (user or task) | 3 to 255 characters |
+| Description | Optional, up to 255 characters |
+| Email | Only `@gmail.com` or `@outlook.com`, up to 255 characters, saved in lowercase |
+| Password | 8 to 255 characters |
+
+## Account
+
+- **Sign up** (`/signup`): name, email and password. Shows a success message and clears the form. It does not log the user in or redirect. A repeated email answers "The user already exists".
+- **Log in** (`/login`): goes to `/` on success. A wrong email and a wrong password show the same "Invalid Credentials".
+- **Log out**: button in the header. Goes to `/login`.
+- **Configuration** (`/config`): shows the email, which cannot be edited, and two forms:
+  - **Change password**: asks for the current and the new one. The session stays open.
+  - **Delete account**: asks for the password, deletes the user and all their tasks, and goes to `/login`. It cannot be undone.
+
+`/login` and `/signup` do not redirect users who are already logged in.
+
+## Tasks
+
+All on the home page (`/`), which requires a session.
+
+- **List**: newest first, with name, description, creation date (in the browser's format) and actions. No pagination, and no message when it is empty.
+- **Create**: "create" button in the toolbar, opens the modal. The new task goes to the top.
+- **Edit**: pencil button, opens the same modal with the data filled in and a "Save" button. The task keeps its place. The creation date does not change.
+- **Delete**: trash button. Deletes at once, without asking.
+
+The modal closes 1.5 seconds after a successful save.
+
+## Messages
+
+- Forms show errors and successes in the card or modal for 2 seconds.
+- If loading the list or deleting a task fails, including because the session expired, the error only goes to the browser console.
+
+## Not implemented
+
+- Completed tasks, due dates, filters and search.
+- Password recovery, email verification, and changing the name or email.
