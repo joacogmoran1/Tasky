@@ -1,0 +1,38 @@
+
+header {
+    padding: 20px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+}
+
+.header-content-top {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.header-content-user {
+    font-size: 20px;
+    font-weight: bolder;
+}
+
+.header-content-bottom {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.logout-icon:hover { color: var(--color-danger-hover); }
+.logout-icon { color: var(--color-danger); }
+.logout-button {
+    background: transparent;
+    border: none;
+    padding: 0;
+}

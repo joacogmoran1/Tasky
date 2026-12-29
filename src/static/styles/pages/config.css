@@ -1,0 +1,114 @@
+
+
+section {
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.section-card {
+    background-color: var(--color-white);
+    border-radius: 10px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    height: fit-content;
+}
+
+.section-card-title {
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.section-card-hint {
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.section-card-text {
+    font-weight: 400;
+    font-size: 20px;
+}
+
+.section-card-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-card-pwd {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-card-pwd-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-card-pwd-label {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.section-card-pwd-input {
+    border: 1px solid var(--color-black);
+    border-radius: 5px;
+    padding: 7px;
+}
+
+.section-card-pwd-button:hover { background-color: var(--color-blue); }
+.section-card-pwd-button {
+    background-color: var(--color-sky);
+    border-radius: 5px;
+    border: none;
+
+    padding: 10px;
+
+    color: var(--color-white);
+    font-weight: 500;
+}
+
+.section-card-delete-button:hover { background-color: var(--color-danger-hover); }
+.section-card-delete-button { background-color: var(--color-danger); }
+
+.content-form-success:empty,
+.content-form-error:empty {
+    display: none;
+}
+
+.content-form-error-visible {
+    background-color: var(--color-danger-bg);
+    border: 1px solid var(--color-danger);
+    border-radius: 5px;
+
+    padding: 10px;
+
+    color: var(--color-danger-hover);
+    font-weight: 400;
+    text-align: center;
+}
+
+.content-form-success-visible {
+    background-color: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+    border-radius: 5px;
+
+    padding: 10px;
+
+    color: var(--color-success-text);
+    font-weight: 400;
+    text-align: center;
+}

@@ -1,0 +1,49 @@
+{% extends "AppLayout.html" %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/pages/config.css') }}">
+{% endblock %}
+{% block content %}
+
+<section>
+
+    <div class="section-card">
+        <span class="section-card-title">Mail</span>
+        <p class="section-card-text">{{ current_user.mail }}</p>
+        <span class="section-card-hint">This is the account email</span>
+    </div>
+
+    <div class="section-card section-card-pwd">
+        <span class="section-card-title">Password</span>
+        <p class="content-form-success"></p>
+        <p class="content-form-error"></p>
+        <form id="config-pwd-form" class="section-card-pwd-form" action="{{ url_for('account.change_password') }}" method="POST">
+            <label class="section-card-pwd-label" for="currentPwd">Current Password
+                <input class="section-card-pwd-input" type="password" name="current_pwd" id="current_pwd">
+            </label>
+
+            <label class="section-card-pwd-label" for="currentPwd">New Password
+                <input class="section-card-pwd-input" type="password" name="new_pwd" id="new_pwd">
+            </label>
+            <button class="section-card-pwd-button">Change</button>
+        </form>
+    </div>
+
+    <div class="section-card section-card-pwd">
+        <span class="section-card-title">Delete account</span>
+        <p class="content-form-error"></p>
+        <form id="config-delete-form" class="section-card-pwd-form" method="POST">
+            <label class="section-card-pwd-label" for="delete_pwd">Current Password
+                <input class="section-card-pwd-input" type="password" name="pwd" id="delete_pwd" autocomplete="current-password" required>
+            </label>
+            <button class="section-card-pwd-button section-card-delete-button">Delete</button>
+        </form>
+        <span class="section-card-hint">This will permanently delete your account</span>
+    </div>
+
+</section>
+
+    {% block scripts %}
+        <script type="module" src="{{ url_for('static', filename='scripts/modules/config.js') }}"></script>
+    {% endblock %}
+
+{% endblock %}

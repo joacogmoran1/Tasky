@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {# Styles #}
+    {% block styles %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/header.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/menu.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/layout/appLayout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/index.css') }}">
+
+    {# Tab #}
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='assets/favicon1.png') }}">
+    <title>Tasky</title>
+</head>
+
+<body>
+
+    <header>
+        {% include "components/header.html" %}
+    </header>
+
+
+    <aside>
+        {% include "components/menu.html" %}
+    </aside>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+
+</html>

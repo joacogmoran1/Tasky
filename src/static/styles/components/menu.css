@@ -1,0 +1,30 @@
+
+
+
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 10px;
+}
+
+.menu-list-item:hover { background-color: var(--color-hover-on-primary); }
+.menu-list-item {
+    border-radius: 10px;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-list-item > svg {
+    height: 25px;
+}
+
+.menu-list-item > a {
+    color: var(--color-text-on-primary);
+}

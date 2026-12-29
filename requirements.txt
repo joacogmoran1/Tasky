@@ -1,0 +1,5 @@
+Flask
+Flask-login
+python-dotenv
+psycopg2
+argon2-cffi

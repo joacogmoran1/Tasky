@@ -1,0 +1,22 @@
+{% extends "AppLayout.html" %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/modal.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/list.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/toolbar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/pages/home.css') }}">
+{% endblock %}
+{% block content %}
+
+    <section>
+        {% include "components/toolbar.html" %}
+        {% include "components/list.html" %}
+    </section>
+
+    {% include "components/modal.html" %}
+
+    {% block scripts %}
+        <script type="module" src="{{ url_for('static', filename='scripts/modules/modal.js') }}"></script>
+        <script type="module" src="{{ url_for('static', filename='scripts/modules/list.js') }}"></script>
+    {% endblock %}
+
+{% endblock %}

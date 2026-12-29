@@ -1,0 +1,46 @@
+:root {
+    /* Paleta del logo */
+    --color-indigo: #5a2bf0;
+    --color-violet: #7033f5;
+    --color-blue: #3a7bf2;
+    --color-sky: #1fa5f7;
+    --color-cyan: #00d4ff;
+    --color-white: #ffffff;
+    --color-black: #0d0d12;
+
+    /* Colores de la interfaz */
+    --color-primary: var(--color-indigo);
+    --color-primary-hover: #4a1fd1;
+    --color-accent: var(--color-cyan);
+    --color-bg: #e6ebf7;
+    --color-surface: #ffffff;
+    --color-border: #d0d9ee;
+    --color-text: #1b1840;
+    --color-text-muted: #5f6485;
+    --color-text-on-primary: var(--color-white);
+    --color-hover-on-primary: rgba(255, 255, 255, 0.18);
+    --color-danger: #ff0000;
+    --color-danger-hover: #c40000;
+    --color-danger-bg: rgba(255, 0, 0, 0.12);
+    --color-success: #16a34a;
+    --color-success-text: #166534;
+    --color-success-bg: rgba(22, 163, 74, 0.12);
+
+    /* Gradientes */
+    --gradient-brand: linear-gradient(135deg, var(--color-indigo), var(--color-blue), var(--color-cyan));
+}
+
+* {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none;
+
+    box-sizing: border-box;
+    padding: 0; margin: 0;
+    list-style: none;
+}
+
+button:disabled,
+input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

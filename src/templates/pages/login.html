@@ -1,0 +1,38 @@
+{% extends "AuthLayout.html" %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/pages/auth.css') }}">
+{% endblock %}
+{% block content %}
+
+    <div class="content-auth">
+        <p class="content-form-error"></p>
+
+        <div class="content-auth-header">
+            <h1>Hi! You are back.</h1>
+            <p>Enter your details to access your account.</p>
+        </div>
+
+        <form id="login-form" action="{{ url_for('auth.login') }}" method="POST">
+
+            <label for="email">Email
+                <input name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            </label>
+
+            <label for="pwd">Password
+                <input name="pwd" type="password" placeholder="••••••••" required>
+            </label>
+
+            <button>Login</button>
+
+        </form>
+
+        <div class="content-auth-footer">
+            <p>Don't have an account? <a href="{{ url_for('auth.signup') }}">Signup</a></p>
+        </div>
+    </div>
+
+    {% block scripts %}
+        <script type="module" src="{{ url_for('static', filename='scripts/modules/login.js') }}"></script>
+    {% endblock %}
+
+{% endblock %}

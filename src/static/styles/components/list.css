@@ -1,0 +1,65 @@
+
+.list {
+    background-color: var(--color-surface);
+    border-collapse: collapse;
+    height: 100%;
+    width: 100%;
+}
+
+.list-header {
+    background-color: var(--color-black);
+    padding: 10px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.list-header > span {
+    text-align: center;
+    color: var(--color-white);
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.list-item {
+    background-color: var(--color-white);
+    padding: 10px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.list-item > span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.list-header > :first-child,
+.list-item > :first-child {
+    justify-self: start;
+    text-align: left;
+}
+
+.list-header > :last-child,
+.list-item > :last-child {
+    justify-self: end;
+}
+
+.list-delete-button:hover { color: var(--color-danger-hover); }
+.list-delete-button {
+    background-color: transparent;
+    border: none;
+
+    display: flex;
+
+    color: var(--color-danger);
+    cursor: pointer;
+}

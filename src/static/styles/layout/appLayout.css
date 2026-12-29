@@ -1,0 +1,27 @@
+
+
+body {
+    display: grid;
+    grid-template-columns: max-content 1fr 1fr;
+    grid-template-rows: 100px 1fr 1fr;
+    grid-template-areas: "B1 B2 B2" "B1 B3 B3" "B1 B3 B3";
+    height: 100vh;
+}
+
+header {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    grid-area: B2;
+}
+
+aside {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    grid-area: B1;
+}
+
+main {
+    background-color: var(--color-bg);
+    grid-area: B3;
+}
