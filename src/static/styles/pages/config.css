@@ -85,6 +85,51 @@ section {
 .section-card-delete-button:hover { background-color: var(--color-danger-hover); }
 .section-card-delete-button { background-color: var(--color-danger); }
 
+.session-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.session-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.session-device { font-size: 14px; }
+
+.session-date {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.session-current {
+    color: var(--color-success-text);
+    font-weight: 500;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.session-close-button:hover { background-color: var(--color-danger-hover); }
+.session-close-button {
+    background-color: var(--color-danger);
+    border-radius: 5px;
+    border: none;
+
+    padding: 7px 10px;
+
+    color: var(--color-white);
+    font-weight: 500;
+}
+
 .content-form-success:empty,
 .content-form-error:empty {
     display: none;
@@ -119,7 +164,8 @@ section {
     section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .section-card-pwd-input,
-    .section-card-pwd-button { min-height: 44px; }
+    .section-card-pwd-button,
+    .session-close-button { min-height: 44px; }
 }
 
 /* Mobile */
@@ -148,7 +194,11 @@ section {
 
     .section-card-hint { font-size: 15px; }
 
-    .section-card-pwd-label { font-size: 16px; }
+    .section-card-pwd-label,
+    .session-device { font-size: 16px; }
+
+    .session-date,
+    .session-current { font-size: 15px; }
 
     .section-card-pwd-input,
     .section-card-pwd-button {

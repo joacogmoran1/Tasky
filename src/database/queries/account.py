@@ -11,7 +11,7 @@ DELETE_USER = load_sql("delete_user.sql")
 
 # Closes every session of the user and opens a new one for the current device.
 # Returns the id of the new session, or None if the user does not exist
-def update_password(user_id, hashed_pwd):
+def update_password(user_id, hashed_pwd, device):
     # One transaction: the password never changes without closing the sessions
     with create_conn() as conn:
         with conn.cursor() as cur:
@@ -23,7 +23,7 @@ def update_password(user_id, hashed_pwd):
                 return None
 
             cur.execute(DELETE_USER_SESSIONS, (user_id,))
-            cur.execute(CREATE_SESSION, (user_id,))
+            cur.execute(CREATE_SESSION, (user_id, device))
             return cur.fetchone()["id"]
 
 

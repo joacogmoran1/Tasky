@@ -53,6 +53,12 @@ def init_db():
                 )
             """)
 
+            # Added apart so that existing tables get it too
+            cur.execute("""
+                ALTER TABLE sessions ADD COLUMN IF NOT EXISTS
+                    device VARCHAR(255) NOT NULL DEFAULT 'Unknown device'
+            """)
+
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS tasks (
                     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

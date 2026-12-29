@@ -1,3 +1,5 @@
+from uuid import UUID
+
 # Flask
 from flask import Blueprint, current_app, request, render_template, jsonify
 from flask_login import login_required, current_user, login_user, logout_user
@@ -12,8 +14,10 @@ from src.limiter import limit_password
 # Queries
 from src.database.queries.auth import fetch_email
 from src.database.queries.account import update_password, delete_user
+from src.database.queries.sessions import close_session, fetch_sessions
 
 # Utils
+from src.utils.getDevice import getDevice
 from src.utils.validatePwd import validatePwd
 
 
@@ -63,7 +67,7 @@ def change_password():
         except exceptions.VerifyMismatchError:
             return jsonify({"state": False, "message": "Current password is incorrect"}), 403
 
-        session_id = update_password(current_user.id, ph.hash(new_pwd))
+        session_id = update_password(current_user.id, ph.hash(new_pwd), getDevice(request.user_agent.string))
         if session_id is None:
             return jsonify({"state": False, "message": "Unable to change password"}), 500
 
@@ -74,6 +78,55 @@ def change_password():
     except Exception:
         current_app.logger.exception("Unable to change password")
         return jsonify({"state": False, "message": "Unable to change password"}), 500
+
+
+@account_bp.route("/api/account/sessions/getall", methods=["GET"])
+@login_required
+def get_all_sessions():
+    try:
+        sessions = fetch_sessions(current_user.id)
+        return jsonify({
+            "state": True,
+            "message": "Sessions fetched successfully",
+            "data": [
+                {
+                    "id": str(session["id"]),
+                    "device": session["device"],
+                    "created_at": session["created_at"].isoformat(),
+                    "current": str(session["id"]) == current_user.get_id(),
+                }
+                for session in sessions
+            ],
+        }), 200
+    except Exception:
+        current_app.logger.exception("Unable to get sessions")
+        return jsonify({"state": False, "message": "Unable to get sessions"}), 500
+
+
+@account_bp.route("/api/account/sessions/delete", methods=["DELETE"])
+@login_required
+def remove_session():
+    try:
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            data = {}
+
+        # UUID raises an error if the id does not have a valid format
+        try:
+            session_id = str(UUID(data.get("id")))
+        except (AttributeError, TypeError, ValueError):
+            return jsonify({"state": False, "message": "Invalid session id"}), 400
+
+        if session_id == current_user.get_id():
+            return jsonify({"state": False, "message": "Log out to close this session"}), 400
+
+        if not close_session(current_user.id, session_id):
+            return jsonify({"state": False, "message": "Session not found"}), 404
+
+        return jsonify({"state": True, "message": "Session closed successfully"}), 200
+    except Exception:
+        current_app.logger.exception("Unable to close session")
+        return jsonify({"state": False, "message": "Unable to close session"}), 500
 
 
 @account_bp.route("/api/account/delete", methods=["DELETE"])

@@ -1,4 +1,5 @@
 import { changePassword, deleteAccount } from "../api/config.js";
+import { loadSessions } from "./sessions.js";
 import { isValidPwd } from "../shared/isValidPwd.js";
 import { setFormDisabled } from "../shared/setFormDisabled.js";
 import { showFormError } from "../shared/showFormError.js";
@@ -30,6 +31,8 @@ const changePwd = async (event) => {
             showFormSuccess(response.message, card)
             current_pwd.value = "";
             new_pwd.value = "";
+            // The change closed the other sessions
+            await loadSessions();
         }
     } catch (error) {
         console.error(error.message)

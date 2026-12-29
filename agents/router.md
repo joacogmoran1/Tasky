@@ -25,6 +25,7 @@ JavaScript paths start at `src/static/scripts/`, CSS paths at `src/static/styles
 | Task list, edit and delete buttons | `src/routes/tasks.py`, `src/database/queries/tasks.py` | `modules/list.js`, `api/tasks.js`, `components/list.html`, `components/list.css` |
 | Create and edit form | `src/routes/tasks.py`, `src/database/queries/tasks.py` | `modules/modal.js` (open and close), `modules/list.js` (submit), `components/modal.html`, `components/modal.css` |
 | Change password, delete account | `src/routes/account.py`, `src/database/queries/account.py` | `modules/config.js`, `api/config.js`, `pages/config.html`, `pages/config.css` |
+| List and close sessions | `src/routes/account.py`, `src/database/queries/sessions.py`, `src/utils/getDevice.py` | `modules/sessions.js`, `api/config.js`, `pages/config.html`, `pages/config.css` |
 | Session, expired login | `src/session.py`, `src/database/queries/sessions.py` | |
 | Validation rules | `src/utils/` | `shared/isValid*.js` |
 | Error and success messages in forms | | `shared/showFormError.js`, `shared/showFormSuccess.js` |

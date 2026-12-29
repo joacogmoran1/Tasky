@@ -27,6 +27,8 @@ In production, `waitress-serve` imports `app:app` and runs the same steps. It us
 | POST | `/login` | no | `email`, `pwd` | 401, 429, 500 |
 | POST | `/logout` | no | form, not JSON | |
 | POST | `/api/account/change-password` | yes | `current_pwd`, `new_pwd` | 400, 403, 429, 500 |
+| GET | `/api/account/sessions/getall` | yes | | 500 |
+| DELETE | `/api/account/sessions/delete` | yes | `id` | 400, 404, 500 |
 | DELETE | `/api/account/delete` | yes | `pwd` | 403, 429, 500 |
 | GET | `/api/tasks/getall` | yes | | 500 |
 | POST | `/api/tasks/create` | yes | `name`, `description` | 400, 429, 500 |
@@ -34,6 +36,7 @@ In production, `waitress-serve` imports `app:app` and runs the same steps. It us
 | DELETE | `/api/tasks/delete` | yes | `id` | 400, 404, 429, 500 |
 
 - JSON answers have `state` and `message`, and every success is a 200. The one exception is a successful login, which has `state` and `redirect` but no `message`.
+- A session in `sessions/getall` is `{id, device, created_at, current}`. `sessions/delete` answers 400 for the current session, which is closed with `/logout`.
 - `getall` returns a list in `data`; `create` and `update` return one task. A task is `{id, name, description, created_at}`, with the date in ISO format.
 - Every POST, PUT and DELETE needs the CSRF token. Without a valid one the answer is 400 in JSON, before the session is checked; `/logout` redirects to `/` instead.
 - An `after_request` in `app.py` adds the security headers to every answer.
@@ -47,7 +50,7 @@ In production, `waitress-serve` imports `app:app` and runs the same steps. It us
 Tables are defined in `init_db()`:
 
 - `users`: `id` UUID, `name`, `mail` UNIQUE, `password` (Argon2 hash).
-- `sessions`: `id` UUID (what the session cookie stores), `user_id` → `users.id`, `created_at` TIMESTAMPTZ. One row per device; each log in deletes the expired ones.
+- `sessions`: `id` UUID (what the session cookie stores), `user_id` → `users.id`, `created_at` TIMESTAMPTZ, `device` (short text made from the `User-Agent` by `utils/getDevice.py`). One row per device; each log in deletes the expired ones.
 - `tasks`: `id` UUID, `user_id` → `users.id`, `name`, `description`, `created_at` TIMESTAMPTZ.
 
 All columns are NOT NULL and the text ones are VARCHAR(255). Things to know:
@@ -66,6 +69,8 @@ All columns are NOT NULL and the text ones are VARCHAR(255). Things to know:
 - `api/`: one function per endpoint. Returns the JSON and does not check the HTTP status, so callers look at `response.state`.
 - `modules/`: behavior of each page. Forms follow the same steps: strip, validate, `setFormDisabled(true)`, request, show the message, `setFormDisabled(false)` in `finally`.
 - `shared/`: helpers without page logic. `jsonHeaders()` gives the headers for every request with a body, including the CSRF token that the layouts put in a `<meta>` tag. `showFormError` and `showFormSuccess` look for `.content-form-error` and `.content-form-success` inside the card they receive.
+
+On the configuration page, `config.js` imports `loadSessions()` from `sessions.js` to reload the list after changing the password.
 
 On the home page, `modal.js` owns the modal state (`editingId`, which is `null` when creating) and `list.js` imports it to submit and update the list.
 

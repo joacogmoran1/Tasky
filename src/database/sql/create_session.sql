@@ -1,3 +1,3 @@
-INSERT INTO sessions (user_id)
-VALUES (%s)
+INSERT INTO sessions (user_id, device)
+VALUES (%s, %s)
 RETURNING id

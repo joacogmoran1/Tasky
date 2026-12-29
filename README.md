@@ -16,6 +16,7 @@ This is my final project for CS50x.
 - Edit the name and description of a task.
 - Delete a task.
 - Change your password, after confirming the current one.
+- See the devices where your account is open and close them one by one.
 - Delete your account and all its tasks, after confirming your password.
 - A custom page for addresses that do not exist (404).
 
@@ -80,7 +81,7 @@ waitress-serve --listen=127.0.0.1:8000 --threads=8 --trusted-proxy=127.0.0.1 --t
 - `src/limiter.py` defines the limits on repeated requests, such as failed logins.
 - `src/routes/` contains the routes, grouped by topic:
   - `auth.py`: sign up, log in and log out.
-  - `account.py`: the configuration page, password change and account deletion.
+  - `account.py`: the configuration page, password change, open sessions and account deletion.
   - `tasks.py`: listing, creating, editing and deleting tasks.
 - `src/database/db.py` opens the connection pool and creates the tables.
 - `src/database/queries/` contains the Python functions that run the queries.

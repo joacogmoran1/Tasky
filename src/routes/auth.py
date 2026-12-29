@@ -17,6 +17,7 @@ from src.database.queries.auth import fetch_email
 from src.database.queries.sessions import create_session, delete_session
 
 # Utils
+from src.utils.getDevice import getDevice
 from src.utils.validateEmail import validateEmail
 from src.utils.validateName import validateName
 from src.utils.validatePwd import validatePwd
@@ -118,7 +119,7 @@ def login():
             if current_user.is_authenticated:
                 delete_session(current_user.session_id)
 
-            session_id = create_session(result["id"])
+            session_id = create_session(result["id"], getDevice(request.user_agent.string))
             user = User(result["id"], result["name"], result["mail"], session_id)
             login_user(user)
 
