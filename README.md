@@ -1,7 +1,5 @@
 # Tasky
 
-#### Video Demo: https://youtu.be/0KUc4UUQOyA
-
 #### Description:
 
 Tasky is a web application for keeping a personal to-do list. Each person creates an account, logs in and manages their own tasks, which nobody else can see. It is built with Flask and PostgreSQL on the server, and with HTML, CSS and plain JavaScript in the browser.
