@@ -2,15 +2,22 @@
 {% block styles %}
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/modal.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/list.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/toolbar.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/pages/home.css') }}">
+{% endblock %}
+{% block header %}
+    <h1 class="header-title">Tasks</h1>
+    <button id="create-task-button" class="button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+        </svg>
+        New task
+    </button>
 {% endblock %}
 {% block content %}
 
-    <section>
-        {% include "components/toolbar.html" %}
+    <div class="page">
         {% include "components/list.html" %}
-    </section>
+    </div>
 
     {% include "components/modal.html" %}
 

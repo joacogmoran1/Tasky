@@ -7,12 +7,13 @@ import { showFormSuccess } from "../shared/showFormSuccess.js";
 
 
 const list = document.querySelector("#list");
+const listEmpty = document.querySelector("#list-empty");
 
 const modalSubmitButton = document.querySelector("#modal-submit-button");
 const modal = document.querySelector("#modal");
 
 const EDIT_ICON = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 20h9" />
         <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
@@ -20,7 +21,7 @@ const EDIT_ICON = `
 `;
 
 const TRASH_ICON = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 6h18" />
         <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
@@ -38,12 +39,15 @@ const createItem = (task) => {
     item.dataset.id = id;
 
     const nameSpan = document.createElement("span");
+    nameSpan.classList.add("list-name");
     nameSpan.textContent = name;
 
     const descriptionSpan = document.createElement("span");
+    descriptionSpan.classList.add("list-description");
     descriptionSpan.textContent = description;
 
     const dateSpan = document.createElement("span");
+    dateSpan.classList.add("list-date");
     dateSpan.textContent = new Date(created_at).toLocaleDateString();
 
     const editButton = document.createElement("button");
@@ -138,6 +142,8 @@ const getAllTasks = async (event) => {
         if (!response.state) return console.error(response.message);
 
         create_list(response.data);
+        // From now on, list.css hides it while there are tasks
+        listEmpty.hidden = false;
     } catch (error) {
         console.error(error.message);
     }

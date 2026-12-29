@@ -1,131 +1,124 @@
+.list-header,
+.list-item {
+    padding: 0.625rem 1rem;
 
-.list {
-    background-color: var(--color-surface);
-    border-collapse: collapse;
-    height: 100%;
-    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 6rem 5rem;
+    gap: 1.5rem;
+    align-items: center;
 }
 
 .list-header {
-    background-color: var(--color-black);
-    padding: 10px;
+    background-color: var(--color-bg);
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
 
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    justify-items: center;
-    align-items: center;
-
-    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
 }
 
-.list-header > span {
-    text-align: center;
-    color: var(--color-white);
-    font-weight: 500;
-    font-size: 16px;
+.list-header > :last-child { text-align: right; }
+
+.list-item { border-bottom: 1px solid var(--color-border); }
+.list-item:last-child { border-bottom: none; }
+
+/* Only with a mouse: on touch screens the hover stays after a tap */
+@media (hover: hover) {
+    .list-item:hover { background-color: var(--color-bg); }
 }
 
-.list-item {
-    background-color: var(--color-white);
-    padding: 10px;
+.list-name,
+.list-description { overflow-wrap: anywhere; }
 
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    justify-items: center;
-    align-items: center;
+.list-name { font-weight: 600; }
 
-    text-align: center;
-}
+.list-description,
+.list-date { color: var(--color-text-muted); }
 
-.list-item > span {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-}
-
-.list-header > :first-child,
-.list-item > :first-child {
-    justify-self: start;
-    text-align: left;
-}
-
-.list-header > :last-child,
-.list-item > :last-child {
-    justify-self: end;
+.list-date {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
 }
 
 .list-actions {
     display: flex;
-    gap: 10px;
+    justify-content: flex-end;
+
+    /* Lines up the icon, not the button, with the edge of the list */
+    margin-right: -0.5rem;
 }
 
-.list-edit-button:hover { color: var(--color-primary-hover); }
-.list-delete-button:hover { color: var(--color-danger-hover); }
+.list-edit-button:hover { background-color: var(--color-hover); color: var(--color-text); }
+.list-delete-button:hover { background-color: var(--color-danger-bg); color: var(--color-danger); }
 .list-edit-button,
 .list-delete-button {
     background-color: transparent;
     border: none;
+    border-radius: var(--radius);
 
     display: flex;
+    justify-content: center;
+    align-items: center;
 
-    cursor: pointer;
+    height: 2.25rem;
+    width: 2.25rem;
+
+    color: var(--color-text-muted);
 }
 
-.list-edit-button { color: var(--color-primary); }
-.list-delete-button { color: var(--color-danger); }
+.list-empty {
+    padding: 4rem 1rem;
+
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.list-empty > svg {
+    background-color: var(--color-primary-bg);
+    border-radius: var(--radius-panel);
+
+    display: block;
+    height: 3.5rem;
+    width: 3.5rem;
+    margin: 0 auto 1rem;
+    padding: 1rem;
+
+    color: var(--color-primary);
+}
+
+.list:has(.list-item) + .list-empty { display: none; }
 
 /* Mobile and tablet: bigger touch area */
 @media (max-width: 1024px) {
-    .list-actions { gap: 0; }
+    .list-header,
+    .list-item { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 5.5rem 88px; }
 
     .list-edit-button,
-    .list-delete-button { padding: 12px; }
+    .list-delete-button {
+        height: 44px;
+        width: 44px;
+    }
 }
 
-/* Mobile: the description goes below the name */
+/* Mobile: name, description and date in one column, next to the buttons */
 @media (max-width: 640px) {
     .list-header,
+    .list-description:empty { display: none; }
+
     .list-item {
-        grid-template-columns: minmax(0, 1fr) 75px 88px;
-        gap: 2px 8px;
+        grid-template-columns: minmax(0, 1fr) 88px;
+        gap: 0.125rem 0.75rem;
+        padding: 0.875rem 0;
     }
 
-    .list-header > :nth-child(2),
-    .list-item > :nth-child(2):empty { display: none; }
+    .list-name,
+    .list-description,
+    .list-date { grid-column: 1; }
 
-    .list-item > :nth-child(2) {
-        grid-column: 1;
-        grid-row: 2;
-        justify-self: start;
+    .list-date { font-size: 0.8125rem; }
 
-        color: var(--color-text-muted);
-        text-align: left;
-    }
-
-    /* Without a description, the name is centered too */
-    .list-item:has(> :nth-child(2):empty) > :first-child { grid-row: 1 / span 2; }
-
-    /* Date and action buttons stay centered next to both lines */
-    .list-item > :nth-child(3) {
+    .list-actions {
         grid-column: 2;
-        grid-row: 1 / span 2;
+        grid-row: 1 / span 3;
     }
-
-    .list-item > :nth-child(4) {
-        grid-column: 3;
-        grid-row: 1 / span 2;
-    }
-
-    .list-header > span,
-    .list-item > span { font-size: 14px; }
-}
-
-/* Monitor */
-@media (min-width: 1600px) {
-    .list-header,
-    .list-item { padding: 15px; }
-
-    .list-header > span,
-    .list-item > span { font-size: 18px; }
 }

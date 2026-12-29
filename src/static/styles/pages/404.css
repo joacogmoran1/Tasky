@@ -1,66 +1,30 @@
+body { background-color: var(--color-surface); }
+
 .not-found {
-    background-color: var(--color-bg);
-    padding: 20px;
+    padding: 1.25rem;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 20px;
 
     min-height: 100vh;
     min-height: 100dvh;
-    width: 100%;
 
     text-align: center;
 }
 
 .not-found-code {
-    background-image: var(--gradient-brand);
-    background-clip: text;
-    -webkit-background-clip: text;
-
-    color: transparent;
-    font-size: 120px;
-    font-weight: bolder;
-    line-height: 1;
+    color: var(--color-primary);
+    font-weight: 600;
 }
 
 .not-found-title {
-    color: var(--color-text);
-    font-size: 25px;
-    font-weight: 500;
+    font-size: 1.75rem;
+    font-weight: 600;
 }
 
 .not-found-text {
+    margin: 0.25rem 0 1.5rem;
     color: var(--color-text-muted);
-    font-size: 15px;
-}
-
-.not-found-link:hover { background-color: var(--color-blue); }
-.not-found-link {
-    background-color: var(--color-sky);
-    border-radius: 5px;
-
-    padding: 10px 20px;
-
-    color: var(--color-white);
-    font-weight: 500;
-}
-
-/* Mobile */
-@media (max-width: 640px) {
-    .not-found-code { font-size: 90px; }
-
-    .not-found-title { font-size: 22px; }
-}
-
-/* Monitor */
-@media (min-width: 1600px) {
-    .not-found-code { font-size: 180px; }
-
-    .not-found-title { font-size: 32px; }
-
-    .not-found-text,
-    .not-found-link { font-size: 18px; }
 }

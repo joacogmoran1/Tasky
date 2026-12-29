@@ -2,6 +2,7 @@ const createTaskButton = document.querySelector("#create-task-button");
 
 const overlay = document.querySelector("#overlay");
 const modal = document.querySelector("#modal");
+const modalTitle = document.querySelector("#modal-title");
 const modalCancelButton = document.querySelector("#modal-cancel-button");
 
 const form = document.querySelector("#task-modal");
@@ -21,6 +22,7 @@ export const openModal = (task = null) => {
     description.value = task ? task.description : "";
 
     editingId = task ? task.id : null;
+    modalTitle.textContent = task ? "Edit task" : "New task";
     modalSubmitButton.textContent = task ? "Save" : "Create";
 
     overlay.classList.add("overlay-active");

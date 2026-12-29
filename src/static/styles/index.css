@@ -7,39 +7,36 @@
 */
 
 :root {
-    /* Paleta del logo */
-    --color-indigo: #5a2bf0;
-    --color-violet: #7033f5;
-    --color-blue: #3a7bf2;
-    --color-sky: #1fa5f7;
-    --color-cyan: #00d4ff;
-    --color-white: #ffffff;
-    --color-black: #0d0d12;
-
-    /* Colores de la interfaz */
-    --color-primary: var(--color-indigo);
+    --color-primary: #5a2bf0;
     --color-primary-hover: #4a1fd1;
-    --color-accent: var(--color-cyan);
-    --color-bg: #e6ebf7;
-    --color-surface: #ffffff;
-    --color-border: #d0d9ee;
-    --color-text: #1b1840;
-    --color-text-muted: #5f6485;
-    --color-text-on-primary: var(--color-white);
-    --color-hover-on-primary: rgba(255, 255, 255, 0.18);
-    --color-danger: #ff0000;
-    --color-danger-hover: #c40000;
-    --color-danger-bg: rgba(255, 0, 0, 0.12);
-    --color-success: #16a34a;
-    --color-success-text: #166534;
-    --color-success-bg: rgba(22, 163, 74, 0.12);
+    --color-primary-bg: #f0ecfe;
+    --color-on-primary: #ffffff;
 
-    /* Gradientes */
-    --gradient-brand: linear-gradient(135deg, var(--color-indigo), var(--color-blue), var(--color-cyan));
+    --color-surface: #ffffff;
+    --color-bg: #f4f4f8;
+    --color-hover: #eaeaf1;
+    --color-border: #e6e6ee;
+    --color-border-input: #8e92a4;
+    --color-overlay: rgba(27, 27, 38, 0.4);
+
+    --color-text: #1b1b26;
+    --color-text-muted: #5f6275;
+
+    --color-danger: #c62828;
+    --color-danger-hover: #a31f1f;
+    --color-danger-bg: #fdf0f0;
+    --color-success-text: #166534;
+    --color-success-bg: #eef8f1;
+
+    --radius: 10px;
+    --radius-panel: 16px;
+    --shadow-item: 0 1px 2px rgba(27, 27, 38, 0.1);
+    --shadow-modal: 0 24px 48px -12px rgba(27, 27, 38, 0.3);
+    --focus-ring: 0 0 0 3px #d9cffc;
 }
 
 * {
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
     text-decoration: none;
 
     box-sizing: border-box;
@@ -47,13 +44,39 @@
     list-style: none;
 }
 
+body {
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+h1, h2 { letter-spacing: -0.015em; }
+
+a, button, input, li {
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+button { cursor: pointer; }
+
 button:disabled,
 input:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-/* Mobile and tablet: iOS zooms in when an input is smaller than 16px */
-@media (max-width: 1024px) {
-    input { font-size: 16px; }
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Monitor: every size is in rem, so this makes the whole interface bigger */
+@media (min-width: 1600px) {
+    :root { font-size: 18px; }
 }

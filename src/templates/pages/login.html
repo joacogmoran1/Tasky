@@ -5,29 +5,32 @@
 {% block content %}
 
     <div class="content-auth">
-        <p class="content-form-error"></p>
-
         <div class="content-auth-header">
-            <h1>Hi! You are back.</h1>
+            <div class="content-auth-title">
+                <img class="content-auth-logo" src="{{ url_for('static', filename='assets/logo.svg') }}" alt="Tasky">
+                <h1>Welcome back</h1>
+            </div>
             <p>Enter your details to access your account.</p>
         </div>
 
-        <form id="login-form" action="{{ url_for('auth.login') }}" method="POST">
+        <p class="content-form-error"></p>
 
-            <label for="email">Email
-                <input name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+        <form class="form" id="login-form" action="{{ url_for('auth.login') }}" method="POST">
+
+            <label class="field" for="email">Email
+                <input class="input" id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
             </label>
 
-            <label for="pwd">Password
-                <input name="pwd" type="password" placeholder="••••••••" required>
+            <label class="field" for="pwd">Password
+                <input class="input" id="pwd" name="pwd" type="password" placeholder="••••••••" required>
             </label>
 
-            <button>Login</button>
+            <button class="button">Log in</button>
 
         </form>
 
         <div class="content-auth-footer">
-            <p>Don't have an account? <a href="{{ url_for('auth.signup') }}">Signup</a></p>
+            <p>Don't have an account? <a href="{{ url_for('auth.signup') }}">Sign up</a></p>
         </div>
     </div>
 

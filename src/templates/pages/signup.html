@@ -5,34 +5,37 @@
 {% block content %}
 
     <div class="content-auth">
+        <div class="content-auth-header">
+            <div class="content-auth-title">
+                <img class="content-auth-logo" src="{{ url_for('static', filename='assets/logo.svg') }}" alt="Tasky">
+                <h1>Create your account</h1>
+            </div>
+            <p>Keep all your tasks in one place.</p>
+        </div>
+
         <p class="content-form-success"></p>
         <p class="content-form-error"></p>
 
-        <div class="content-auth-header">
-            <h1>Hi, Welcome.</h1>
-            <p>Enter your details to create an account.</p>
-        </div>
+        <form class="form" id="signup-form" action="{{ url_for('auth.signup') }}" method="POST">
 
-        <form id="signup-form" action="{{ url_for('auth.signup') }}" method="POST">
-
-            <label for="name">Name
-                <input id="name" name="name" type="text" placeholder="John Smith" autocomplete="name" minlength="3" maxlength="255" required>
+            <label class="field" for="name">Name
+                <input class="input" id="name" name="name" type="text" placeholder="John Smith" autocomplete="name" minlength="3" maxlength="255" required>
             </label>
 
-            <label for="email">Email
-                <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            <label class="field" for="email">Email
+                <input class="input" id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
             </label>
 
-            <label for="pwd">Password
-                <input id="pwd" name="pwd" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" maxlength="255" required>
+            <label class="field" for="pwd">Password
+                <input class="input" id="pwd" name="pwd" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" maxlength="255" required>
             </label>
 
-            <button>Signup</button>
+            <button class="button">Sign up</button>
 
         </form>
 
         <div class="content-auth-footer">
-            <p>Already have an account? <a href="{{ url_for('auth.login') }}">Login</a></p>
+            <p>Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
         </div>
     </div>
 

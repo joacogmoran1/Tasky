@@ -1,60 +1,21 @@
-
 header {
-    padding: 20px;
+    /* Same sides as .page, so both line up */
+    padding: 0 2rem;
 
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
 }
 
-.header-content {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0px;
-}
-
-.header-content-top {
-    font-size: 15px;
-    font-weight: 500;
-}
-
-.header-content-user {
-    font-size: 20px;
-    font-weight: bolder;
-    overflow-wrap: anywhere;
-}
-
-.header-content-bottom {
-    font-size: 15px;
-    font-weight: 400;
-}
-
-.logout-icon:hover { color: var(--color-danger-hover); }
-.logout-icon { color: var(--color-danger); }
-.logout-button {
-    background: transparent;
-    border: none;
-    padding: 0;
-}
-
-/* Mobile and tablet: bigger touch area */
-@media (max-width: 1024px) {
-    .logout-button { padding: 12px; }
+.header-title {
+    font-size: 1.25rem;
+    font-weight: 600;
 }
 
 /* Mobile */
 @media (max-width: 640px) {
-    header { padding: 15px; }
-}
+    header { padding: 0 1rem; }
 
-/* Monitor */
-@media (min-width: 1600px) {
-    header { padding: 20px 30px; }
-
-    .header-content-top,
-    .header-content-bottom { font-size: 17px; }
-
-    .header-content-user { font-size: 24px; }
+    header .button { width: auto; }
 }

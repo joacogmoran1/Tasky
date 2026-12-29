@@ -2,53 +2,83 @@
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='styles/pages/config.css') }}">
 {% endblock %}
+{% block header %}
+    <h1 class="header-title">Configuration</h1>
+{% endblock %}
 {% block content %}
 
-<section>
+<div class="page">
 
-    <div class="section-card">
-        <span class="section-card-title">Mail</span>
-        <p class="section-card-text">{{ current_user.mail }}</p>
-        <span class="section-card-hint">This is the account email</span>
-    </div>
+        <section class="setting">
+            <div>
+                <h2 class="setting-title">Email</h2>
+                <p class="setting-hint">The email you log in with.</p>
+            </div>
+            <p class="setting-content">{{ current_user.mail }}</p>
+        </section>
 
-    <div class="section-card section-card-pwd">
-        <span class="section-card-title">Password</span>
-        <p class="content-form-success"></p>
-        <p class="content-form-error"></p>
-        <form id="config-pwd-form" class="section-card-pwd-form" action="{{ url_for('account.change_password') }}" method="POST">
-            <label class="section-card-pwd-label" for="currentPwd">Current Password
-                <input class="section-card-pwd-input" type="password" name="current_pwd" id="current_pwd">
-            </label>
+        <section class="setting">
+            <div>
+                <h2 class="setting-title">Password</h2>
+                <p class="setting-hint">Changing it closes your other sessions.</p>
+            </div>
+            <div class="setting-content">
+                <p class="content-form-success"></p>
+                <p class="content-form-error"></p>
+                <form id="config-pwd-form" class="form" action="{{ url_for('account.change_password') }}" method="POST">
+                    <label class="field" for="current_pwd">Current password
+                        <input class="input" type="password" name="current_pwd" id="current_pwd" autocomplete="current-password">
+                    </label>
 
-            <label class="section-card-pwd-label" for="currentPwd">New Password
-                <input class="section-card-pwd-input" type="password" name="new_pwd" id="new_pwd">
-            </label>
-            <button class="section-card-pwd-button">Change</button>
-        </form>
-    </div>
+                    <label class="field" for="new_pwd">New password
+                        <input class="input" type="password" name="new_pwd" id="new_pwd" autocomplete="new-password">
+                    </label>
+                    <button class="button">Change password</button>
+                </form>
+            </div>
+        </section>
 
-    <div id="sessions-card" class="section-card">
-        <span class="section-card-title">Sessions</span>
-        <p class="content-form-success"></p>
-        <p class="content-form-error"></p>
-        <ul id="sessions-list"></ul>
-        <span class="section-card-hint">Devices where your account is open</span>
-    </div>
+        <section class="setting">
+            <div>
+                <h2 class="setting-title">Sessions</h2>
+                <p class="setting-hint">Devices where your account is open.</p>
+            </div>
+            <div id="sessions-card" class="setting-content">
+                <p class="content-form-success"></p>
+                <p class="content-form-error"></p>
+                <ul id="sessions-list"></ul>
+            </div>
+        </section>
 
-    <div class="section-card section-card-pwd">
-        <span class="section-card-title">Delete account</span>
-        <p class="content-form-error"></p>
-        <form id="config-delete-form" class="section-card-pwd-form" method="POST">
-            <label class="section-card-pwd-label" for="delete_pwd">Current Password
-                <input class="section-card-pwd-input" type="password" name="pwd" id="delete_pwd" autocomplete="current-password" required>
-            </label>
-            <button class="section-card-pwd-button section-card-delete-button">Delete</button>
-        </form>
-        <span class="section-card-hint">This will permanently delete your account</span>
-    </div>
+        {# Only on mobile, where the menu has no log out button #}
+        <section class="setting setting-logout">
+            <div>
+                <h2 class="setting-title">Log out</h2>
+                <p class="setting-hint">Close the session on this device.</p>
+            </div>
+            <form class="setting-content" method="post" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="button button-secondary">Log out</button>
+            </form>
+        </section>
 
-</section>
+        <section class="setting">
+            <div>
+                <h2 class="setting-title">Delete account</h2>
+                <p class="setting-hint">This will permanently delete your account.</p>
+            </div>
+            <div class="setting-content">
+                <p class="content-form-error"></p>
+                <form id="config-delete-form" class="form" method="POST">
+                    <label class="field" for="delete_pwd">Current password
+                        <input class="input" type="password" name="pwd" id="delete_pwd" autocomplete="current-password" required>
+                    </label>
+                    <button class="button button-danger">Delete account</button>
+                </form>
+            </div>
+        </section>
+
+</div>
 
     {% block scripts %}
         <script type="module" src="{{ url_for('static', filename='scripts/modules/config.js') }}"></script>

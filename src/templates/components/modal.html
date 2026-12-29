@@ -1,25 +1,25 @@
 <div id="overlay">
 
-    <dialog id="modal" class="modal">
+    <dialog id="modal" class="modal" aria-labelledby="modal-title">
 
-        <span class="modal-title">Task</span>
+        <h2 id="modal-title" class="modal-title">New task</h2>
 
         <p class="content-form-success"></p>
         <p class="content-form-error"></p>
 
-        <form id="task-modal" class="modal-form">
+        <form id="task-modal" class="form">
 
-            <label for="name">Name
-                <input name="name" type="text" placeholder="Buy food">
+            <label class="field" for="task-name">Name
+                <input id="task-name" class="input" name="name" type="text" placeholder="Buy food">
             </label>
 
-            <label for="desc">Description
-                <input name="desc" type="text" placeholder="Christmas is coming!">
+            <label class="field" for="task-desc">Description
+                <input id="task-desc" class="input" name="desc" type="text" placeholder="Christmas is coming!">
             </label>
 
             <div class="modal-form-btns">
-                <button id="modal-submit-button">Create</button>
-                <button id="modal-cancel-button">Cancel</button>
+                <button id="modal-cancel-button" type="button" class="button button-secondary">Cancel</button>
+                <button id="modal-submit-button" class="button">Create</button>
             </div>
 
         </form>

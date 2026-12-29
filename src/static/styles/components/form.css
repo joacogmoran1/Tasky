@@ -1,0 +1,103 @@
+/* Buttons, inputs and messages shared by every page */
+
+.button:hover:enabled,
+a.button:hover { background-color: var(--color-primary-hover); }
+.button {
+    background-color: var(--color-primary);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+
+    min-height: 2.5rem;
+    padding: 0 1rem;
+
+    color: var(--color-on-primary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.button-secondary:hover:enabled { background-color: var(--color-hover); }
+.button-secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.button-danger:hover:enabled { background-color: var(--color-danger-hover); }
+.button-danger { background-color: var(--color-danger); }
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.input {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius);
+
+    height: 2.5rem;
+    width: 100%;
+    padding: 0 0.75rem;
+
+    color: var(--color-text);
+    font-size: 0.9375rem;
+}
+
+.input::placeholder { color: var(--color-text-muted); }
+
+.input:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring);
+    outline: none;
+}
+
+.content-form-success:empty,
+.content-form-error:empty { display: none; }
+
+.content-form-error-visible,
+.content-form-success-visible {
+    border-radius: var(--radius);
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.content-form-error-visible {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.content-form-success-visible {
+    background-color: var(--color-success-bg);
+    color: var(--color-success-text);
+}
+
+/* Mobile and tablet: bigger touch area. iOS zooms in when an input is smaller than 16px */
+@media (max-width: 1024px) {
+    .button { min-height: 44px; }
+
+    .input {
+        height: 44px;
+        font-size: 16px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .button { width: 100%; }
+}

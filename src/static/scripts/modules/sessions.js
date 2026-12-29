@@ -9,7 +9,6 @@ const list = document.querySelector("#sessions-list");
 
 const createItem = ({ id, device, created_at, current }) => {
     const deviceSpan = document.createElement("span");
-    deviceSpan.classList.add("session-device");
     deviceSpan.textContent = device;
 
     const dateSpan = document.createElement("span");
@@ -35,7 +34,7 @@ const createItem = ({ id, device, created_at, current }) => {
 
     const closeButton = document.createElement("button");
     closeButton.type = "button";
-    closeButton.classList.add("session-close-button");
+    closeButton.classList.add("button", "button-secondary");
     closeButton.ariaLabel = `Close session: ${device}`;
     closeButton.textContent = "Close";
     closeButton.addEventListener("click", () => removeSession(id, item, closeButton));

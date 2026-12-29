@@ -90,7 +90,7 @@ waitress-serve --listen=127.0.0.1:8000 --threads=8 --trusted-proxy=127.0.0.1 --t
 
 ### Browser
 
-- `src/templates/` contains the Jinja templates. `AuthLayout.html` is the base for login and signup, and `AppLayout.html` is the base for the pages behind the login. `components/` has the reusable parts (header, menu, toolbar, list and modal), and `pages/` has one file per page.
+- `src/templates/` contains the Jinja templates. `AuthLayout.html` is the base for login and signup, and `AppLayout.html` is the base for the pages behind the login. `components/` has the reusable parts (menu, list and modal), and `pages/` has one file per page.
 - `src/static/scripts/api/` contains the functions that send requests to the server.
 - `src/static/scripts/modules/` contains the behavior of each page: forms, the task list and the modal.
 - `src/static/scripts/shared/` contains helpers used in several places, such as validating a field or showing an error in a form.

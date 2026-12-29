@@ -7,6 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     {# Styles #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/form.css') }}">
     {% block styles %}{% endblock %}
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/header.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/components/menu.css') }}">
@@ -21,7 +22,7 @@
 <body>
 
     <header>
-        {% include "components/header.html" %}
+        {% block header %}{% endblock %}
     </header>
 
 

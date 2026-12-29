@@ -1,208 +1,99 @@
-
-
-section {
-    padding: 20px;
+/* Each row explains the setting on the left and has its control on the right */
+.setting {
+    border-top: 1px solid var(--color-border);
+    padding: 2rem 0;
 
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1rem 3rem;
 }
 
-.section-card {
-    background-color: var(--color-white);
-    border-radius: 10px;
-    padding: 20px;
+.setting:first-child {
+    border-top: none;
+    padding-top: 0;
+}
 
+.setting:last-child { padding-bottom: 0; }
+
+.setting-logout { display: none; }
+
+.setting-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.setting-hint {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.setting-content {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-
-    height: fit-content;
-}
-
-.section-card-title {
-    font-weight: 500;
-    font-size: 16px;
-}
-
-.section-card-hint {
-    font-weight: 500;
-    font-size: 13px;
-}
-
-.section-card-text {
-    font-weight: 400;
-    font-size: 20px;
-    overflow-wrap: anywhere;
-}
-
-.section-card-header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.section-card-pwd {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.section-card-pwd-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.section-card-pwd-label {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-
-    color: var(--color-text);
-    font-size: 14px;
-}
-
-.section-card-pwd-input {
-    border: 1px solid var(--color-black);
-    border-radius: 5px;
-    padding: 7px;
-}
-
-.section-card-pwd-button:hover { background-color: var(--color-blue); }
-.section-card-pwd-button {
-    background-color: var(--color-sky);
-    border-radius: 5px;
-    border: none;
-
-    padding: 10px;
-
-    color: var(--color-white);
-    font-weight: 500;
-}
-
-.section-card-delete-button:hover { background-color: var(--color-danger-hover); }
-.section-card-delete-button { background-color: var(--color-danger); }
-
-.session-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-
-    padding: 10px 0;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.session-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    gap: 1rem;
 
     min-width: 0;
     overflow-wrap: anywhere;
 }
 
-.session-device { font-size: 14px; }
+.setting-content .button { align-self: flex-start; }
+
+.session-item {
+    border-bottom: 1px solid var(--color-border);
+    padding: 0.75rem 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.session-item:first-child { padding-top: 0; }
+
+.session-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.session-item > .button { align-self: center; }
+
+.session-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
 
 .session-date {
     color: var(--color-text-muted);
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 
 .session-current {
-    color: var(--color-success-text);
-    font-weight: 500;
-    font-size: 13px;
-    white-space: nowrap;
-}
-
-.session-close-button:hover { background-color: var(--color-danger-hover); }
-.session-close-button {
-    background-color: var(--color-danger);
-    border-radius: 5px;
-    border: none;
-
-    padding: 7px 10px;
-
-    color: var(--color-white);
-    font-weight: 500;
-}
-
-.content-form-success:empty,
-.content-form-error:empty {
-    display: none;
-}
-
-.content-form-error-visible {
-    background-color: var(--color-danger-bg);
-    border: 1px solid var(--color-danger);
-    border-radius: 5px;
-
-    padding: 10px;
-
-    color: var(--color-danger-hover);
-    font-weight: 400;
-    text-align: center;
-}
-
-.content-form-success-visible {
     background-color: var(--color-success-bg);
-    border: 1px solid var(--color-success);
-    border-radius: 5px;
-
-    padding: 10px;
+    border-radius: 999px;
+    padding: 0.125rem 0.625rem;
 
     color: var(--color-success-text);
-    font-weight: 400;
-    text-align: center;
-}
-
-/* Mobile and tablet */
-@media (max-width: 1024px) {
-    section { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-    .section-card-pwd-input,
-    .section-card-pwd-button,
-    .session-close-button { min-height: 44px; }
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 /* Mobile */
 @media (max-width: 640px) {
-    section {
+    .setting {
         grid-template-columns: minmax(0, 1fr);
-        padding: 15px;
-        gap: 15px;
+        padding: 1.5rem 0;
     }
 
-    .section-card-text { font-size: 18px; }
-}
+    .setting:first-child { padding-top: 0.5rem; }
 
-/* Monitor */
-@media (min-width: 1600px) {
-    section {
-        padding: 30px;
-        gap: 30px;
-        margin: 0 auto;
-        max-width: 1600px;
-    }
+    .setting-logout { display: grid; }
 
-    .section-card { padding: 30px; }
-
-    .section-card-title { font-size: 18px; }
-
-    .section-card-hint { font-size: 15px; }
-
-    .section-card-pwd-label,
-    .session-device { font-size: 16px; }
-
-    .session-date,
-    .session-current { font-size: 15px; }
-
-    .section-card-pwd-input,
-    .section-card-pwd-button {
-        padding: 12px;
-        font-size: 16px;
+    /* The close button goes below the device */
+    .session-item:has(> .button) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
     }
 }
