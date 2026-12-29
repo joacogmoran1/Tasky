@@ -1,4 +1,3 @@
 UPDATE users
-SET password = %s, session_id = gen_random_uuid()
+SET password = %s
 WHERE id = %s
-RETURNING session_id

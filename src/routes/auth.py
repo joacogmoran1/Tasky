@@ -1,7 +1,7 @@
 import secrets
 
 from flask import Blueprint, current_app, request, render_template, redirect, url_for, jsonify
-from flask_login import login_user, logout_user
+from flask_login import current_user, login_user, logout_user
 from src.session import User
 from src.limiter import limiter, login_key
 
@@ -14,6 +14,7 @@ from argon2 import PasswordHasher, exceptions
 
 # Queries
 from src.database.queries.auth import fetch_email
+from src.database.queries.sessions import create_session, delete_session
 
 # Utils
 from src.utils.validateEmail import validateEmail
@@ -113,7 +114,12 @@ def login():
             # dummy hash, so the time of the answer does not reveal if the email has an account
             ph.verify(result["password"] if result else DUMMY_HASH, pwd)
 
-            user = User(result["id"], result["name"], result["mail"], result["session_id"])
+            # This browser is replacing its session, so do not leave the previous one open
+            if current_user.is_authenticated:
+                delete_session(current_user.session_id)
+
+            session_id = create_session(result["id"])
+            user = User(result["id"], result["name"], result["mail"], session_id)
             login_user(user)
 
             return jsonify({ "state": True, "redirect": "/" }), 200
@@ -128,5 +134,9 @@ def login():
 
 @auth_bp.route("/logout", methods=["POST"])
 def logout():
+    # Deleting the cookie is not enough: a copy of it would still work
+    if current_user.is_authenticated:
+        delete_session(current_user.session_id)
+
     logout_user()
     return redirect(url_for("auth.login"))

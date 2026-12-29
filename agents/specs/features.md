@@ -15,9 +15,11 @@ All text is stripped before it is checked, passwords included. NUL and broken Un
 
 ## Account
 
+Each device has its own session, which lasts 7 days from the log in.
+
 - **Sign up** (`/signup`): name, email and password. Shows a success message and clears the form. It does not log the user in or redirect. A repeated email answers "The user already exists".
 - **Log in** (`/login`): goes to `/` on success. A wrong email and a wrong password show the same "Invalid Credentials".
-- **Log out**: button in the header. Goes to `/login`.
+- **Log out**: button in the header. Goes to `/login`. Other devices stay logged in.
 - **Configuration** (`/config`): shows the email, which cannot be edited, and two forms:
   - **Change password**: asks for the current and the new one. The session stays open on this device and closes on the others.
   - **Delete account**: asks for the password, deletes the user and all their tasks, and goes to `/login`. It cannot be undone.

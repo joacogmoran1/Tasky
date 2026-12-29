@@ -1,3 +1,3 @@
-SELECT id, name, mail, password, session_id
+SELECT id, name, mail, password
 FROM users
 WHERE mail = %s

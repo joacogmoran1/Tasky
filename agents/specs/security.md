@@ -5,7 +5,7 @@
 | Topic | How |
 | --- | --- |
 | Passwords | Hashed with Argon2 (`argon2-cffi` defaults). Never stored, returned or logged as text |
-| Session | Flask-Login, in a cookie signed with `SECRET_KEY`. It stores a random `session_id`, not the user id, and the user is loaded with it on each request, so a deleted account loses access at once. Changing the password replaces `session_id`, which closes the sessions on other devices. The cookie is `HttpOnly` and `SameSite=Lax`, lasts up to 7 days, and is `Secure` when `HTTPS=true` |
+| Session | Flask-Login, in a cookie signed with `SECRET_KEY`. It stores the id of a row in `sessions`, one per device, checked on each request. Logging out deletes the row, so a copied cookie stops working. Changing the password or deleting the account deletes all the rows of the user. The server rejects a session 7 days after the log in. The cookie is `HttpOnly` and `SameSite=Lax`, and is `Secure` when `HTTPS=true` |
 | Access | `@login_required` on every private route |
 | Task ownership | Listing, editing and deleting filter by `current_user.id`. Someone else's task answers 404, the same as one that does not exist |
 | Sensitive actions | Changing the password and deleting the account ask for the current password |
@@ -36,6 +36,7 @@ Defined with Flask-Limiter in `src/limiter.py` and `routes/auth.py`. The counter
 
 ## Rules for changes
 
+- The 7 days of a session are written in three places: `fetch_user_by_session_id.sql`, `delete_expired_sessions.sql` and `PERMANENT_SESSION_LIFETIME` in `app.py`. Change them together.
 - Take the user id from `current_user`, never from the request.
 - Put the ownership filter in the SQL (`AND user_id = %s`), not in a later check in Python.
 - Never return or log the password hash. `fetch_user_by_session_id` leaves it out; `fetch_email` includes it.
@@ -51,6 +52,6 @@ Found by reading the code, not by a security audit. Review them before publishin
 
 - **Password guessing from many IPs is not stopped**, because the login limits count by IP.
 - **It is possible to find out which emails have an account.** Signup answers "The user already exists". Hiding it needs email verification; the sign up limit makes it slow to abuse.
-- **Logging out only deletes the cookie of that browser.** A copied cookie keeps working until the password changes or 7 days pass.
+- **Users cannot see their open sessions** or close one from another device. Changing the password closes them all.
 - **Emails are not verified.**
 - **HTTPS depends on the deployment.** The app does not provide it: it needs a proxy in front and `HTTPS=true` (see "In production" in `README.md`). `python app.py` is only for development.

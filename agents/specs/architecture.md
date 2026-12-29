@@ -46,13 +46,15 @@ In production, `waitress-serve` imports `app:app` and runs the same steps. It us
 
 Tables are defined in `init_db()`:
 
-- `users`: `id` UUID, `name`, `mail` UNIQUE, `password` (Argon2 hash), `session_id` UUID UNIQUE (what the session cookie stores).
+- `users`: `id` UUID, `name`, `mail` UNIQUE, `password` (Argon2 hash).
+- `sessions`: `id` UUID (what the session cookie stores), `user_id` → `users.id`, `created_at` TIMESTAMPTZ. One row per device; each log in deletes the expired ones.
 - `tasks`: `id` UUID, `user_id` → `users.id`, `name`, `description`, `created_at` TIMESTAMPTZ.
 
 All columns are NOT NULL and the text ones are VARCHAR(255). Things to know:
 
-- There are no migrations. `CREATE TABLE IF NOT EXISTS` does not alter existing tables, so a new column also needs an `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` in `init_db()`, like `session_id`.
-- The foreign key has no `ON DELETE CASCADE`. `delete_user()` deletes the tasks first, in the same transaction.
+- There are no migrations. `CREATE TABLE IF NOT EXISTS` does not alter existing tables, so a new column also needs an `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` in `init_db()`.
+- Databases created before the `sessions` table may have a `users.session_id` column. Nothing uses it.
+- The foreign keys have no `ON DELETE CASCADE`. `delete_user()` deletes the sessions and tasks first, in the same transaction.
 - The email column is `mail`, but the JSON field is `email`.
 - Rows are dictionaries (`RealDictCursor`).
 - `create_conn()` lends a connection, commits at the end or rolls back on error, and returns it to the pool.

@@ -44,10 +44,13 @@ def init_db():
                 )
             """)
 
-            # The session cookie stores this value. Added apart so that existing tables get it too
+            # One row per device. The cookie stores the id, so deleting the row closes that session
             cur.execute("""
-                ALTER TABLE users ADD COLUMN IF NOT EXISTS
-                    session_id UUID NOT NULL UNIQUE DEFAULT gen_random_uuid()
+                CREATE TABLE IF NOT EXISTS sessions (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    user_id UUID NOT NULL REFERENCES users (id),
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                )
             """)
 
             cur.execute("""

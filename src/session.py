@@ -16,7 +16,7 @@ class User(UserMixin):
         self.mail = mail
         self.session_id = session_id
 
-    # What Flask-Login stores in the cookie. Unlike the user id, it can be replaced to close the sessions
+    # What Flask-Login stores in the cookie: the id of the session on this device, not of the user
     def get_id(self):
         return str(self.session_id)
 
