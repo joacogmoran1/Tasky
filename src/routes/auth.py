@@ -1,6 +1,9 @@
+import secrets
+
 from flask import Blueprint, current_app, request, render_template, redirect, url_for, jsonify
 from flask_login import login_user, logout_user
 from src.session import User
+from src.limiter import limiter, login_key
 
 # Database
 from src.database.db import create_conn
@@ -21,7 +24,12 @@ from src.utils.validatePwd import validatePwd
 
 auth_bp = Blueprint("auth", __name__)
 
+# Hash of a random password that nobody knows, used when the email does not exist
+DUMMY_HASH = PasswordHasher().hash(secrets.token_hex(32))
+
 @auth_bp.route("/signup", methods=["GET", "POST"])
+# Counts created accounts and repeated emails, but not typing mistakes (400)
+@limiter.limit("5 per hour", methods=["POST"], deduct_when=lambda response: response.status_code in (200, 409))
 def signup():
 
     if request.method == "POST":
@@ -70,6 +78,9 @@ def signup():
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
+@limiter.limit("20 per minute", methods=["POST"])
+# Only failed attempts count
+@limiter.limit("5 per 15 minutes", methods=["POST"], key_func=login_key, deduct_when=lambda response: response.status_code == 401)
 def login():
 
     if request.method == "POST":
@@ -96,14 +107,13 @@ def login():
         result = fetch_email(mail)
         if result is False:
             return jsonify({ "state": False, "message": "Oops! An error occurred" }), 500
-        if result is None:
-            return jsonify({ "state": False, "message": "Invalid Credentials" }), 401
 
         try:
-            # verify raises VerifyMismatchError if the password is wrong
-            ph.verify(result["password"], pwd)
+            # verify raises VerifyMismatchError if the password is wrong. Without a user it checks the
+            # dummy hash, so the time of the answer does not reveal if the email has an account
+            ph.verify(result["password"] if result else DUMMY_HASH, pwd)
 
-            user = User(result["id"], result["name"], result["mail"])
+            user = User(result["id"], result["name"], result["mail"], result["session_id"])
             login_user(user)
 
             return jsonify({ "state": True, "redirect": "/" }), 200

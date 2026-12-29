@@ -4,6 +4,9 @@ from uuid import UUID
 from flask import Blueprint, current_app, request, jsonify
 from flask_login import login_required, current_user
 
+# Rate limits
+from src.limiter import limit_tasks
+
 # Queries
 from src.database.queries.tasks import fetch_tasks, create_new_task, update_task, delete_task
 
@@ -42,6 +45,7 @@ def get_all_tasks():
 
 @tasks_bp.route("/api/tasks/create", methods=["POST"])
 @login_required
+@limit_tasks
 def create_task():
     try:
         data = request.get_json(silent=True)
@@ -74,6 +78,7 @@ def create_task():
 
 @tasks_bp.route("/api/tasks/update", methods=["PUT"])
 @login_required
+@limit_tasks
 def edit_task():
     try:
         data = request.get_json(silent=True)
@@ -114,6 +119,7 @@ def edit_task():
 
 @tasks_bp.route("/api/tasks/delete", methods=["DELETE"])
 @login_required
+@limit_tasks
 def remove_task():
     try:
         data = request.get_json(silent=True)

@@ -10,7 +10,7 @@ from src.database.sql.load_sql import load_sql
 
 
 FETCH_USER_BY_EMAIL = load_sql("fetch_user_by_email.sql")
-FETCH_USER_BY_ID = load_sql("fetch_user_by_id.sql")
+FETCH_USER_BY_SESSION_ID = load_sql("fetch_user_by_session_id.sql")
 
 
 def fetch_email(mail):
@@ -27,11 +27,11 @@ def fetch_email(mail):
         return False
 
 
-def fetch_user_by_id(user_id):
+def fetch_user_by_session_id(session_id):
     with create_conn() as connection:
         with connection.cursor() as cur:
             cur.execute(
-                FETCH_USER_BY_ID,
-                (user_id,)
+                FETCH_USER_BY_SESSION_ID,
+                (session_id,)
             )
             return cur.fetchone()

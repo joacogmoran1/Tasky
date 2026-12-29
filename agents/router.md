@@ -11,7 +11,7 @@ Where to find each thing. Read only the row you need. Paths are relative to the 
 | How does it look? Colors, layouts, breakpoints, components | `agents/specs/design.md` |
 | How are sessions, passwords, permissions and input handled? What is not covered? | `agents/specs/security.md` |
 
-The plan for the current work is in `agents/plan/plan.md`. `agents/rules/` is empty for now.
+The plan for the current work is in `agents/plan/plan.md`. The rules for working on the project are in `agents/rules/`: `dependencies.md` (never install anything without asking).
 
 ## Code by task
 
@@ -28,6 +28,9 @@ JavaScript paths start at `src/static/scripts/`, CSS paths at `src/static/styles
 | Session, expired login | `src/session.py` | |
 | Validation rules | `src/utils/` | `shared/isValid*.js` |
 | Error and success messages in forms | | `shared/showFormError.js`, `shared/showFormSuccess.js` |
+| Rate limits | `src/limiter.py`, `src/routes/`, `app.py` (429 answer) | |
+| Security headers | `app.py` | |
+| CSRF token | `app.py` | `shared/jsonHeaders.js`, `AppLayout.html`, `AuthLayout.html`, `components/header.html` |
 | Tables, connections | `src/database/db.py` | |
 | A SQL query | `src/database/sql/` | |
 | Header, side menu | | `components/header.*`, `components/menu.*`, `AppLayout.html` |

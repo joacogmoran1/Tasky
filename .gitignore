@@ -1,4 +1,4 @@
-# Credentials (.env.example is committed on purpose: it has no values)
+# Credentials (.env.example is committed on purpose: it has no secrets)
 .env
 
 # Python

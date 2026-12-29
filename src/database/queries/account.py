@@ -7,6 +7,8 @@ DELETE_USER_TASKS = load_sql("delete_user_tasks.sql")
 DELETE_USER = load_sql("delete_user.sql")
 
 
+# Returns the new session id, or None if the user does not exist.
+# Replacing it closes every open session of the user
 def update_password(user_id, hashed_pwd):
     with create_conn() as conn:
         with conn.cursor() as cur:
@@ -14,7 +16,8 @@ def update_password(user_id, hashed_pwd):
                 UPDATE_PASSWORD,
                 (hashed_pwd, user_id)
             )
-            return cur.rowcount == 1
+            row = cur.fetchone()
+            return row["session_id"] if row else None
 
 
 def delete_user(user_id):

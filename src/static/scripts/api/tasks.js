@@ -1,3 +1,6 @@
+import { jsonHeaders } from "../shared/jsonHeaders.js";
+
+
 export async function getTasks() {
     const response = await fetch("/api/tasks/getall");
     return await response.json();
@@ -6,7 +9,7 @@ export async function getTasks() {
 export async function createTask(name, description) {
     const response = await fetch("/api/tasks/create", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: jsonHeaders(),
         body: JSON.stringify({ name, description })
     });
 
@@ -16,7 +19,7 @@ export async function createTask(name, description) {
 export async function updateTask(id, name, description) {
     const response = await fetch("/api/tasks/update", {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: jsonHeaders(),
         body: JSON.stringify({ id, name, description })
     });
 
@@ -26,7 +29,7 @@ export async function updateTask(id, name, description) {
 export async function deleteTask(id) {
     const response = await fetch("/api/tasks/delete", {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
+        headers: jsonHeaders(),
         body: JSON.stringify({ id })
     });
 

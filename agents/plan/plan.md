@@ -1,6 +1,6 @@
 # Plan: close the security gaps
 
-Status: proposed, nothing implemented yet.
+Status: all steps done.
 
 ## Goal
 
@@ -28,7 +28,7 @@ What already works stays as it is: Argon2, `%s` parameters, ownership filters in
 
 Each step can be tested and committed on its own.
 
-### 1. Configuration and dependencies
+### 1. Configuration and dependencies (done)
 
 - `requirements.txt`: pin the installed versions: Flask 3.1.3, Flask-Login 0.6.3, python-dotenv 1.2.5, psycopg2 2.9.13, argon2-cffi 25.1.0. Pin each new package when it is added.
 - `app.py`:
@@ -40,17 +40,17 @@ Each step can be tested and committed on its own.
   - JSON answer for 413.
 - `.env.example`, `README.md`: document `HTTPS` and how to generate the key: `python -c "import secrets; print(secrets.token_hex(32))"`.
 
-The routes catch `Exception`, which includes Flask's 413 error. Check that `/api/*` answers 413 and not 500.
+The routes catch `Exception`, which includes Flask's 413 error, so the size is checked in a `before_request`.
 
-### 2. CSRF tokens (new package: Flask-WTF, only for `CSRFProtect`)
+### 2. CSRF tokens (new package: Flask-WTF, only for `CSRFProtect`) (done)
 
 - `app.py`: enable `CSRFProtect`, with `WTF_CSRF_TIME_LIMIT = None` so the token lasts as long as the session and a tab left open keeps working.
-- `app.py`: handler for `CSRFError`. JSON 400 "Your session has expired. Please reload the page."; for `/logout`, redirect to the login.
+- `app.py`: handler for `CSRFError`. JSON 400 "Your session has expired. Please reload the page."; for `/logout`, redirect to `/`, which goes to the login if there is no session.
 - `AppLayout.html`, `AuthLayout.html`: `<meta name="csrf-token" content="{{ csrf_token() }}">`.
 - `components/header.html`: hidden `csrf_token` field in the logout form.
 - New `scripts/shared/jsonHeaders.js`: returns `Content-Type` and `X-CSRFToken`. Use it in every POST, PUT and DELETE of `api/auth.js`, `api/config.js` and `api/tasks.js`.
 
-### 3. Rate limits (new package: Flask-Limiter)
+### 3. Rate limits (new package: Flask-Limiter) (done)
 
 - New `src/limiter.py` with the limiter, so the blueprints can import it without importing `app.py`.
 
@@ -58,16 +58,16 @@ The routes catch `Exception`, which includes Flask's 413 error. Check that `/api
 | --- | --- | --- |
 | `POST /login` | 5 failed attempts per 15 minutes | IP + email |
 | `POST /login` | 20 per minute | IP |
-| `POST /signup` | 5 per hour | IP |
-| Change password, delete account | 5 failed attempts per 15 minutes | user |
-| Create, update and delete task | 60 per minute | user |
+| `POST /signup` | 5 per hour, without counting validation errors | IP |
+| Change password and delete account, together | 5 failed attempts per 15 minutes | user |
+| Create, update and delete task, together | 60 per minute | user |
 
 - `app.py`: JSON 429 "Too many attempts. Please try again later.", and a log line with the route and IP, without the email or password.
 - The forms already show `message`, so they need no changes.
 - The login limit does not count by email alone: anyone could lock another user out.
 - Counters live in memory: they reset on restart and are not shared between processes. This is enough for the single process in step 7. More processes would need Redis.
 
-### 4. Close other sessions when the password changes
+### 4. Close other sessions when the password changes (done)
 
 Today the cookie stores the user id, which never changes. It will store a random `session_id` that can be replaced.
 
@@ -79,14 +79,14 @@ Today the cookie stores the user id, which never changes. It will store a random
 
 Effect: everyone has to log in again once after this change is deployed.
 
-### 5. Login timing and input
+### 5. Login timing and input (done)
 
 - `routes/auth.py`: if the email does not exist, verify the password against a fixed dummy hash, created once at startup, and then answer "Invalid Credentials".
-- `validateName.py`, `validateDescription.py` and `isValidName.js`: reject `\x00`. The description has no browser validator, so the server message is enough.
+- New `hasInvalidChars` (Python and JavaScript): rejects `\x00` and broken Unicode characters (`\ud800`), which also caused a 500. Used by the name, description and password validators. The description has no browser validator, so the server message is enough.
 
 Sign up still answers "The user already exists". Hiding it needs email verification (see "Out of scope"); the limit in step 3 makes it slow to abuse.
 
-### 6. Security headers
+### 6. Security headers (done)
 
 In an `after_request` in `app.py`:
 
@@ -96,12 +96,12 @@ In an `after_request` in `app.py`:
 - `Cache-Control: no-store`, except for `/static/`.
 - `Strict-Transport-Security: max-age=31536000`, only when `HTTPS=true`.
 
-### 7. Production server (new package: waitress, works on Windows)
+### 7. Production server (new package: waitress, works on Windows) (done)
 
 - `README.md`, `CLAUDE.md`: keep `python app.py` for development. For production: `waitress-serve --listen=127.0.0.1:8000 --threads=8 app:app`. Eight threads fit in the pool of 10 connections.
 - HTTPS is handled by a proxy in front. Document waitress's `--trusted-proxy` options: without them every visitor has the proxy's IP and shares the same rate limit. Never trust those headers without a proxy, because the client can fake them.
 
-### 8. Documentation
+### 8. Documentation (done)
 
 - `security.md`: move what is solved to "What is in place" and leave only the remaining gaps.
 - `architecture.md`: new column, startup, errors 400, 413 and 429, `jsonHeaders.js`.

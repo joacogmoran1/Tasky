@@ -44,6 +44,12 @@ def init_db():
                 )
             """)
 
+            # The session cookie stores this value. Added apart so that existing tables get it too
+            cur.execute("""
+                ALTER TABLE users ADD COLUMN IF NOT EXISTS
+                    session_id UUID NOT NULL UNIQUE DEFAULT gen_random_uuid()
+            """)
+
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS tasks (
                     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

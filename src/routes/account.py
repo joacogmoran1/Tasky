@@ -1,9 +1,13 @@
 # Flask
 from flask import Blueprint, current_app, request, render_template, jsonify
-from flask_login import login_required, current_user, logout_user
+from flask_login import login_required, current_user, login_user, logout_user
+from src.session import User
 
 # Third party
 from argon2 import PasswordHasher, exceptions
+
+# Rate limits
+from src.limiter import limit_password
 
 # Queries
 from src.database.queries.auth import fetch_email
@@ -27,6 +31,7 @@ def config():
 
 @account_bp.route("/api/account/change-password", methods=["POST"])
 @login_required
+@limit_password
 def change_password():
     try:
         data = request.get_json(silent=True)
@@ -58,8 +63,12 @@ def change_password():
         except exceptions.VerifyMismatchError:
             return jsonify({"state": False, "message": "Current password is incorrect"}), 403
 
-        if not update_password(current_user.id, ph.hash(new_pwd)):
+        session_id = update_password(current_user.id, ph.hash(new_pwd))
+        if session_id is None:
             return jsonify({"state": False, "message": "Unable to change password"}), 500
+
+        # The change closed every session, so log in again on this device only
+        login_user(User(user["id"], user["name"], user["mail"], session_id))
 
         return jsonify({"state": True, "message": "Password changed successfully"}), 200
     except Exception:
@@ -69,6 +78,7 @@ def change_password():
 
 @account_bp.route("/api/account/delete", methods=["DELETE"])
 @login_required
+@limit_password
 def delete_account():
     try:
         data = request.get_json(silent=True)

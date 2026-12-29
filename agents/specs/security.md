@@ -5,36 +5,52 @@
 | Topic | How |
 | --- | --- |
 | Passwords | Hashed with Argon2 (`argon2-cffi` defaults). Never stored, returned or logged as text |
-| Session | Flask-Login, in a cookie signed with `SECRET_KEY`. The user is loaded from the database on each request, so a deleted account loses access at once |
+| Session | Flask-Login, in a cookie signed with `SECRET_KEY`. It stores a random `session_id`, not the user id, and the user is loaded with it on each request, so a deleted account loses access at once. Changing the password replaces `session_id`, which closes the sessions on other devices. The cookie is `HttpOnly` and `SameSite=Lax`, lasts up to 7 days, and is `Secure` when `HTTPS=true` |
 | Access | `@login_required` on every private route |
 | Task ownership | Listing, editing and deleting filter by `current_user.id`. Someone else's task answers 404, the same as one that does not exist |
 | Sensitive actions | Changing the password and deleting the account ask for the current password |
 | SQL injection | Values are always sent as `%s` parameters |
 | XSS | Jinja escapes by default. `list.js` uses `textContent`; `innerHTML` is only for the fixed icons |
-| Validation | Always repeated on the server. Task ids must be valid UUIDs |
-| Login errors | Same message for a wrong email and a wrong password |
+| Validation | Always repeated on the server. Task ids must be valid UUIDs. Names, descriptions and passwords cannot contain NUL or broken Unicode characters |
+| Login errors | Same message and similar response time for a wrong email and a wrong password |
 | Internal errors | Logged on the server. The user gets a generic message |
 | Open redirect | The login always goes to `/` and ignores `next` |
-| Secrets | In `.env`, ignored by Git. Only `.env.example` is committed, without values |
+| Secrets | In `.env`, ignored by Git. Only `.env.example` is committed, without secrets. The app does not start if `SECRET_KEY` has fewer than 32 characters |
+| CSRF | Flask-WTF's `CSRFProtect` requires a token on every POST, PUT and DELETE. `fetch` sends it in `X-CSRFToken` (`shared/jsonHeaders.js`) and the logout form in a hidden field |
+| Rate limits | See the table below. Reaching one answers 429 and logs the route and IP |
+| Security headers | Added to every answer in `app.py`: Content-Security-Policy, `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`, `Cache-Control: no-store` (except static files) and, with `HTTPS=true`, Strict-Transport-Security for a year |
+| Request size | Bodies over 16 KB answer 413 |
+| Dependencies | Direct ones have pinned versions in `requirements.txt` |
+
+### Rate limits
+
+| Action | Limit | Counted by |
+| --- | --- | --- |
+| Log in | 5 failed attempts per 15 minutes | IP + email |
+| Log in | 20 per minute | IP |
+| Sign up | 5 per hour, counting created accounts and repeated emails | IP |
+| Change password and delete account, together | 5 wrong passwords per 15 minutes | user |
+| Create, edit and delete tasks, together | 60 per minute | user |
+
+Defined with Flask-Limiter in `src/limiter.py` and `routes/auth.py`. The counters live in memory, so they reset on restart and are not shared between processes: running more than one needs a shared storage such as Redis. Behind a proxy, the app needs waitress's `--trusted-proxy` options to receive the real IP of the visitor. Without a proxy they must not be used, because anyone could fake their IP.
 
 ## Rules for changes
 
 - Take the user id from `current_user`, never from the request.
 - Put the ownership filter in the SQL (`AND user_id = %s`), not in a later check in Python.
-- Never return or log the password hash. `fetch_user_by_id` leaves it out; `fetch_email` includes it.
+- Never return or log the password hash. `fetch_user_by_session_id` leaves it out; `fetch_email` includes it.
 - Do not use `|safe` in Jinja, or `innerHTML` with user data.
-- Read JSON with `get_json(silent=True)` and do not add `force=True`: requiring the JSON content type is part of the CSRF protection (see below).
+- The Content-Security-Policy only allows files of this site. Do not add inline scripts, `onclick` or `style` attributes, or files from other sites: the browser blocks them.
+- Do not change the referrer policy to `no-referrer`: Flask-WTF would reject every POST over HTTPS.
+- Read JSON with `get_json(silent=True)` and do not add `force=True`: requiring the JSON content type is a second barrier against CSRF.
+- Send every new `fetch` that changes data with `jsonHeaders()`, and add the hidden `csrf_token` field to plain forms. Do not use `@csrf.exempt`.
 
 ## Known gaps
 
 Found by reading the code, not by a security audit. Review them before publishing the app.
 
-- **No CSRF tokens.** The JSON endpoints are partly protected, because another site cannot send JSON without a CORS preflight, and the app does not allow it. `/logout` is a plain form, so another site could try to log the user out.
-- **Session cookie with Flask's defaults.** It is `HttpOnly`, but `SESSION_COOKIE_SECURE` and `SESSION_COOKIE_SAMESITE` are not set. HTTPS needs the first one.
-- **No limit on login attempts**, or on sign ups.
-- **It is possible to find out which emails have an account.** Signup answers "The user already exists", and login answers faster when the email does not exist, because it skips the hash check.
-- **Changing the password does not close other sessions.**
+- **Password guessing from many IPs is not stopped**, because the login limits count by IP.
+- **It is possible to find out which emails have an account.** Signup answers "The user already exists". Hiding it needs email verification; the sign up limit makes it slow to abuse.
+- **Logging out only deletes the cookie of that browser.** A copied cookie keeps working until the password changes or 7 days pass.
 - **Emails are not verified.**
-- **No security headers**, such as Content-Security-Policy.
-- **Dependencies have no pinned versions** in `requirements.txt`.
-- **`python app.py` uses Flask's development server**, which is not meant for production.
+- **HTTPS depends on the deployment.** The app does not provide it: it needs a proxy in front and `HTTPS=true` (see "In production" in `README.md`). `python app.py` is only for development.

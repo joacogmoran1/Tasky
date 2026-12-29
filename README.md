@@ -46,7 +46,8 @@ You need Python 3 and a PostgreSQL database (version 13 or later).
    | `DB_NAME` | Name of an existing, empty database |
    | `DB_USER` | Database user |
    | `DB_PWD` | Password of that user |
-   | `SECRET_KEY` | A long random text, used by Flask to sign the session cookie |
+   | `SECRET_KEY` | A random text of at least 32 characters, used by Flask to sign the session cookie. The app does not start without it |
+   | `HTTPS` | `true` if the site is served over HTTPS, so the session cookie is never sent without it. `false` to run it locally. With `true`, browsers also remember for a year to use only HTTPS with the site |
 
    You can generate a secret key with `python -c "import secrets; print(secrets.token_hex(32))"`.
 
@@ -58,12 +59,25 @@ You need Python 3 and a PostgreSQL database (version 13 or later).
 
 5. Open <http://127.0.0.1:5000>. The tables are created automatically the first time.
 
+### In production
+
+`python app.py` uses Flask's development server. To publish the app, use waitress behind a proxy that handles HTTPS, such as Caddy or nginx, and set `HTTPS=true` in `.env`:
+
+```bash
+waitress-serve --listen=127.0.0.1:8000 --threads=8 --trusted-proxy=127.0.0.1 --trusted-proxy-headers="x-forwarded-for x-forwarded-proto x-forwarded-host" app:app
+```
+
+- The proxy must run on the same machine, forward the requests to `127.0.0.1:8000` and send those three headers. They tell the app the real IP of each visitor, which the rate limits need, and that the visitor uses HTTPS.
+- Without a proxy, leave out the two `--trusted-proxy` options. Otherwise, anyone could fake their IP and avoid the rate limits.
+- Run a single process: the rate limits are kept in its memory. Keep the threads under 10, the size of the database connection pool.
+
 ## What each file does
 
 ### Server
 
 - `app.py` is the entry point. It loads the environment variables, creates the Flask application, prepares the database, registers the routes, and defines the home page and the 404 handler.
 - `src/session.py` configures Flask-Login: it defines the `User` class, loads the logged-in user on each request, and decides what happens when there is no session. Pages redirect to the login, while the API answers with a JSON error.
+- `src/limiter.py` defines the limits on repeated requests, such as failed logins.
 - `src/routes/` contains the routes, grouped by topic:
   - `auth.py`: sign up, log in and log out.
   - `account.py`: the configuration page, password change and account deletion.

@@ -1,7 +1,10 @@
+import { jsonHeaders } from "../shared/jsonHeaders.js";
+
+
 export async function changePassword(current_pwd, new_pwd) {
     const response = await fetch("/api/account/change-password", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: jsonHeaders(),
         body: JSON.stringify({ current_pwd, new_pwd })
     });
 
@@ -11,7 +14,7 @@ export async function changePassword(current_pwd, new_pwd) {
 export async function deleteAccount(pwd) {
     const response = await fetch("/api/account/delete", {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
+        headers: jsonHeaders(),
         body: JSON.stringify({ pwd })
     });
 

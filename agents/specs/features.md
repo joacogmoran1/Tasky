@@ -4,7 +4,7 @@ What the app does today, seen from the user. Endpoints are in `architecture.md`.
 
 ## Limits
 
-All text is stripped before it is checked, passwords included.
+All text is stripped before it is checked, passwords included. NUL and broken Unicode characters are not accepted.
 
 | Field | Rule |
 | --- | --- |
@@ -19,7 +19,7 @@ All text is stripped before it is checked, passwords included.
 - **Log in** (`/login`): goes to `/` on success. A wrong email and a wrong password show the same "Invalid Credentials".
 - **Log out**: button in the header. Goes to `/login`.
 - **Configuration** (`/config`): shows the email, which cannot be edited, and two forms:
-  - **Change password**: asks for the current and the new one. The session stays open.
+  - **Change password**: asks for the current and the new one. The session stays open on this device and closes on the others.
   - **Delete account**: asks for the password, deletes the user and all their tasks, and goes to `/login`. It cannot be undone.
 
 `/login` and `/signup` do not redirect users who are already logged in.
@@ -37,6 +37,7 @@ The modal closes 1.5 seconds after a successful save.
 
 ## Messages
 
+- Too many attempts at logging in, signing up, confirming a password or saving tasks show "Too many attempts. Please try again later." The limits are in `security.md`.
 - Forms show errors and successes in the card or modal for 2 seconds.
 - If loading the list or deleting a task fails, including because the session expired, the error only goes to the browser console.
 
