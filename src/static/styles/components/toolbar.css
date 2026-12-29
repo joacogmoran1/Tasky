@@ -30,3 +30,20 @@
     font-weight: 500;
     font-size: 15px;
 }
+
+/* Mobile and tablet: bigger touch area */
+@media (max-width: 1024px) {
+    .toolbar-button { min-height: 44px; }
+}
+
+/* Monitor */
+@media (min-width: 1600px) {
+    .toolbar { padding: 15px; }
+
+    .toolbar > span { font-size: 20px; }
+
+    .toolbar-button {
+        width: 130px;
+        font-size: 17px;
+    }
+}

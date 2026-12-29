@@ -9,6 +9,7 @@
     gap: 20px;
 
     min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
 
     text-align: center;
@@ -45,4 +46,21 @@
 
     color: var(--color-white);
     font-weight: 500;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .not-found-code { font-size: 90px; }
+
+    .not-found-title { font-size: 22px; }
+}
+
+/* Monitor */
+@media (min-width: 1600px) {
+    .not-found-code { font-size: 180px; }
+
+    .not-found-title { font-size: 32px; }
+
+    .not-found-text,
+    .not-found-link { font-size: 18px; }
 }

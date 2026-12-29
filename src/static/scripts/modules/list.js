@@ -27,13 +27,16 @@ const TRASH_ICON = `
 const create_list = (tasks) => {
     const items = [];
 
-    for (const { id, name, created_at } of tasks) {
+    for (const { id, name, description, created_at } of tasks) {
         const item = document.createElement("li");
         item.classList.add("list-item");
         item.dataset.id = id;
 
         const nameSpan = document.createElement("span");
         nameSpan.textContent = name;
+
+        const descriptionSpan = document.createElement("span");
+        descriptionSpan.textContent = description;
 
         const dateSpan = document.createElement("span");
         dateSpan.textContent = new Date(created_at).toLocaleDateString();
@@ -44,7 +47,7 @@ const create_list = (tasks) => {
         deleteButton.innerHTML = TRASH_ICON;
         deleteButton.addEventListener("click", () => removeTask(id, item, deleteButton));
 
-        item.append(nameSpan, dateSpan, deleteButton);
+        item.append(nameSpan, descriptionSpan, dateSpan, deleteButton);
         items.push(item);
     }
 

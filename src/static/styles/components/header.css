@@ -9,6 +9,7 @@ header {
 }
 
 .header-content {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 0px;
@@ -22,6 +23,7 @@ header {
 .header-content-user {
     font-size: 20px;
     font-weight: bolder;
+    overflow-wrap: anywhere;
 }
 
 .header-content-bottom {
@@ -35,4 +37,24 @@ header {
     background: transparent;
     border: none;
     padding: 0;
+}
+
+/* Mobile and tablet: bigger touch area */
+@media (max-width: 1024px) {
+    .logout-button { padding: 12px; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    header { padding: 15px; }
+}
+
+/* Monitor */
+@media (min-width: 1600px) {
+    header { padding: 20px 30px; }
+
+    .header-content-top,
+    .header-content-bottom { font-size: 17px; }
+
+    .header-content-user { font-size: 24px; }
 }

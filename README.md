@@ -1,6 +1,6 @@
 # Tasky
 
-#### Video Demo: <URL HERE>
+#### Video Demo: https://youtu.be/0KUc4UUQOyA
 
 #### Description:
 
@@ -12,13 +12,11 @@ This is my final project for CS50x.
 
 - Sign up, log in and log out.
 - Create a task with a name and an optional description.
-- See all your tasks, newest first, with the date they were created.
+- See all your tasks, newest first, with their description and the date they were created.
 - Delete a task.
 - Change your password, after confirming the current one.
 - Delete your account and all its tasks, after confirming your password.
 - A custom page for addresses that do not exist (404).
-
-The description of a task is saved in the database, but the list does not display it yet.
 
 ## How to run it
 
@@ -104,15 +102,15 @@ There are two tables:
 
 **Validation on both sides.** Several forms check the data in the browser to answer quickly, but the server always checks it again, because browser checks can be skipped. Only Gmail and Outlook addresses are accepted.
 
-**JavaScript without a framework.** The pages are rendered by Flask, and the forms and the task list use `fetch` to talk to the server without reloading the page. For a project of this size, plain JavaScript modules were enough. Task names are inserted with `textContent`, so any HTML written in a name is displayed as text and is not executed.
+**JavaScript without a framework.** The pages are rendered by Flask, and the forms and the task list use `fetch` to talk to the server without reloading the page. For a project of this size, plain JavaScript modules were enough. Task names and descriptions are inserted with `textContent`, so any HTML written in them is displayed as text and is not executed.
 
 ## Possible improvements
 
 - Mark tasks as completed.
-- Edit a task and display its description.
+- Edit a task.
 - Add due dates and filters.
 - Adapt the design to small screens.
 
 ## Use of AI
 
-I used Claude Code, an AI assistant by Anthropic, as a helper in this project. It suggested parts of the code, such as reading and cleaning the data sent by the forms and building the task list items, and it helped me find bugs, style the 404 page and write this README. Some of these places are also marked with comments in the code.
+I used Claude Code and Gemini, as a helper in this project. It suggested parts of the code, such as reading and cleaning the data sent by the forms and building the task list items, and it helped me find bugs, style the 404 page and write this README. Some of these places are also marked with comments in the code.

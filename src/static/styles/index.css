@@ -1,3 +1,11 @@
+/*
+    Breakpoints:
+    - Mobile:  up to 640px
+    - Tablet:  641px to 1024px
+    - Laptop:  1025px to 1599px (base styles)
+    - Monitor: 1600px and up
+*/
+
 :root {
     /* Paleta del logo */
     --color-indigo: #5a2bf0;
@@ -43,4 +51,9 @@ button:disabled,
 input:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+/* Mobile and tablet: iOS zooms in when an input is smaller than 16px */
+@media (max-width: 1024px) {
+    input { font-size: 16px; }
 }

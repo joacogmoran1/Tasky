@@ -2,10 +2,11 @@
 
 body {
     display: grid;
-    grid-template-columns: max-content 1fr 1fr;
-    grid-template-rows: 100px 1fr 1fr;
-    grid-template-areas: "B1 B2 B2" "B1 B3 B3" "B1 B3 B3";
-    height: 100vh;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: 100px 1fr;
+    grid-template-areas: "B1 B2" "B1 B3";
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 header {
@@ -24,4 +25,19 @@ aside {
 main {
     background-color: var(--color-bg);
     grid-area: B3;
+}
+
+/* Mobile: the menu becomes a bottom bar */
+@media (max-width: 640px) {
+    body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas: "B2" "B3" "B1";
+    }
+
+    aside {
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+    }
 }

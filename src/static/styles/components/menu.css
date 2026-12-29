@@ -3,6 +3,9 @@
 
 
 .menu-list {
+    position: sticky;
+    top: 0;
+
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -14,6 +17,8 @@
 .menu-list-item {
     border-radius: 10px;
     padding: 10px;
+
+    position: relative;
 
     display: flex;
     flex-direction: row;
@@ -27,4 +32,43 @@
 
 .menu-list-item > a {
     color: var(--color-text-on-primary);
+}
+
+/* Makes the whole item clickable, not only the text */
+.menu-list-item > a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+/* Mobile and tablet: icon above a small label */
+@media (max-width: 1024px) {
+    .menu-list-item {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .menu-list-item > a { font-size: 12px; }
+}
+
+/* Mobile: horizontal bar */
+@media (max-width: 640px) {
+    .menu-list {
+        flex-direction: row;
+        gap: 10px;
+        padding: 5px 10px;
+        padding-bottom: calc(5px + env(safe-area-inset-bottom));
+    }
+
+    .menu-list-item {
+        flex: 1;
+        padding: 5px;
+    }
+}
+
+/* Monitor */
+@media (min-width: 1600px) {
+    .menu-list { padding: 20px; }
+
+    .menu-list-item > a { font-size: 18px; }
 }

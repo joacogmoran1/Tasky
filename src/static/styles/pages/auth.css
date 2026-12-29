@@ -10,7 +10,8 @@
     gap: 20px;
 
     height: fit-content;
-    width: 400px;
+    width: 100%;
+    max-width: 400px;
 }
 
 .content-form-error-visible {
@@ -90,4 +91,25 @@
 .content-auth-footer > p > a {
     color: var(--color-sky);
     font-weight: 400;
+}
+
+/* Mobile and tablet: bigger touch area */
+@media (max-width: 1024px) {
+    .content-auth > form > button { min-height: 44px; }
+}
+
+/* Monitor */
+@media (min-width: 1600px) {
+    .content-auth { max-width: 500px; }
+
+    .content-auth-header > h1 { font-size: 32px; }
+
+    .content-auth-header > p,
+    .content-auth-footer > p { font-size: 18px; }
+
+    .content-auth > form > label,
+    .content-auth > form > label > input,
+    .content-auth > form > button { font-size: 16px; }
+
+    .content-auth > form > button { padding: 15px; }
 }

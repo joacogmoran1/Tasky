@@ -4,6 +4,7 @@
     position: fixed;
     inset: 0;
     z-index: 100;
+    padding: 20px;
 
     display: flex;
     justify-content: center;
@@ -26,7 +27,10 @@
     gap: 20px;
 
     height: fit-content;
-    width: 300px;
+    max-height: 100%;
+    width: 100%;
+    max-width: 300px;
+    overflow-y: auto;
 }
 
 .modal-title {
@@ -113,4 +117,22 @@
     color: var(--color-success-text);
     font-weight: 400;
     text-align: center;
+}
+
+/* Mobile and tablet */
+@media (max-width: 1024px) {
+    .modal-active {
+        padding: 20px;
+        max-width: 400px;
+    }
+
+    .modal-form-btns > button { min-height: 44px; }
+}
+
+/* Monitor */
+@media (min-width: 1600px) {
+    .modal-active {
+        padding: 20px;
+        max-width: 420px;
+    }
 }
