@@ -32,7 +32,7 @@
 | Change password and delete account, together | 5 wrong passwords per 15 minutes | user |
 | Create, edit and delete tasks, together | 60 per minute | user |
 
-Defined with Flask-Limiter in `src/limiter.py` and `routes/auth.py`. The counters live in memory, so they reset on restart and are not shared between processes: running more than one needs a shared storage such as Redis. Behind a proxy, the app needs waitress's `--trusted-proxy` options to receive the real IP of the visitor. Without a proxy they must not be used, because anyone could fake their IP.
+Defined with Flask-Limiter in `src/limiter.py` and `routes/auth.py`. The counters live in memory, so they reset on restart and are not shared between processes: running more than one needs a shared storage such as Redis. Behind a proxy, the app needs waitress's `--trusted-proxy` options to receive the real IP of the visitor. On Render, `--trusted-proxy-count` must match the number of proxies: with a wrong one, visitors share a limit or can fake their IP. Without a proxy they must not be used, because anyone could fake their IP.
 
 ## Rules for changes
 

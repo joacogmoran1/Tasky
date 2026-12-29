@@ -62,7 +62,11 @@ You need Python 3 and a PostgreSQL database (version 13 or later).
 
 ### In production
 
-`python app.py` uses Flask's development server. To publish the app, use waitress behind a proxy that handles HTTPS, such as Caddy or nginx, and set `HTTPS=true` in `.env`:
+`python app.py` uses Flask's development server. To publish the app, use waitress behind a proxy that handles HTTPS and set `HTTPS=true`.
+
+#### On your own server
+
+With a proxy such as Caddy or nginx:
 
 ```bash
 waitress-serve --listen=127.0.0.1:8000 --threads=8 --trusted-proxy=127.0.0.1 --trusted-proxy-headers="x-forwarded-for x-forwarded-proto x-forwarded-host" app:app
@@ -71,6 +75,23 @@ waitress-serve --listen=127.0.0.1:8000 --threads=8 --trusted-proxy=127.0.0.1 --t
 - The proxy must run on the same machine, forward the requests to `127.0.0.1:8000` and send those three headers. They tell the app the real IP of each visitor, which the rate limits need, and that the visitor uses HTTPS.
 - Without a proxy, leave out the two `--trusted-proxy` options. Otherwise, anyone could fake their IP and avoid the rate limits.
 - Run a single process: the rate limits are kept in its memory. Keep the threads under 10, the size of the database connection pool.
+
+#### On Render
+
+1. Create a PostgreSQL server and, inside it, a database called `tasky_agents`. Each published version of Tasky needs its own database.
+2. Create a Python web service from this repository, on the `main` branch, with a single instance:
+   - Build command: `pip install -r requirements.txt`
+   - Start command:
+
+     ```bash
+     waitress-serve --listen=0.0.0.0:$PORT --threads=8 --trusted-proxy='*' --trusted-proxy-count=1 --trusted-proxy-headers="x-forwarded-for x-forwarded-proto" app:app
+     ```
+
+3. Set the environment variables of the table above, with `HTTPS=true` and a new `SECRET_KEY`, plus `PYTHON_VERSION=3.15.2`. Do not set `PORT`: Render does it.
+
+Here the proxy is on another machine, so waitress trusts any address (`*`). This is only safe where visitors cannot reach the app without going through the proxy.
+
+`--trusted-proxy-count` is the number of proxies that add an address to `X-Forwarded-For`. Check it after publishing: fail the login 6 times with the same email and look for "Rate limit reached" in the logs, which must show your public IP. If it shows another one, the number is wrong and the rate limits do not work well.
 
 ## What each file does
 

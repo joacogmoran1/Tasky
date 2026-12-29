@@ -14,7 +14,9 @@ Flask renders the pages. JavaScript then uses `fetch` for the forms and the task
 
 `.env` variables: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PWD`, `SECRET_KEY`, `HTTPS` (optional, `true` only over HTTPS).
 
-In production, `waitress-serve` imports `app:app` and runs the same steps. It uses one process with 8 threads, under the pool's limit of 10 connections.
+In production, `waitress-serve` imports `app:app` and runs the same steps. It uses one process with 8 threads, under the pool's limit of 10 connections. The commands, for an own server and for Render, are in `README.md`.
+
+Two versions are published, each with its own database: the `v1` branch (v1.0 with responsive design) and `main`.
 
 ## Endpoints
 
