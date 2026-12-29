@@ -22,6 +22,12 @@ from src.routes.tasks import tasks_bp
 
 app = Flask(__name__, template_folder="src/templates", static_folder="src/static")
 app.secret_key = os.getenv("SECRET_KEY")
+app.config.update(
+    # Other sites cannot send the cookie in their POST requests
+    SESSION_COOKIE_SAMESITE="Lax",
+    # When true, the browser only sends the cookie over HTTPS
+    SESSION_COOKIE_SECURE=os.getenv("HTTPS", "").strip().lower() == "true",
+)
 login_manager.init_app(app)
 init_db()
 

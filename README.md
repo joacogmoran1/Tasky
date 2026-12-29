@@ -46,6 +46,7 @@ You need Python 3 and a PostgreSQL database (version 13 or later).
    | `DB_USER` | Database user |
    | `DB_PWD` | Password of that user |
    | `SECRET_KEY` | A long random text, used by Flask to sign the session cookie |
+   | `HTTPS` | `true` if the site is served over HTTPS, so the session cookie is never sent without it. `false` to run it locally |
 
    You can generate a secret key with `python -c "import secrets; print(secrets.token_hex(32))"`.
 
@@ -56,6 +57,23 @@ You need Python 3 and a PostgreSQL database (version 13 or later).
    ```
 
 5. Open <http://127.0.0.1:5000>. The tables are created automatically the first time.
+
+### In production
+
+`python app.py` uses Flask's development server. To publish the app, use waitress.
+
+#### On Render
+
+1. Create a PostgreSQL server and, inside it, a database called `tasky_v1`. Each published version of Tasky needs its own database.
+2. Create a Python web service from this repository, on the `v1` branch, with a single instance:
+   - Build command: `pip install -r requirements.txt`
+   - Start command:
+
+     ```bash
+     waitress-serve --listen=0.0.0.0:$PORT --threads=8 app:app
+     ```
+
+3. Set the environment variables of the table above, with `HTTPS=true` and a new `SECRET_KEY`, plus `PYTHON_VERSION=3.15.2`. Do not set `PORT`: Render does it.
 
 ## What each file does
 
